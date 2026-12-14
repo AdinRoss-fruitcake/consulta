@@ -1,7 +1,7 @@
 /* Service worker de Consulta · Historia clínica y supervisión
    Cachea la app para que funcione sin conexión. Los datos clínicos
    nunca pasan por acá: viven en localStorage del navegador. */
-const CACHE = 'consulta-app-v1';
+const CACHE = 'consulta-app-v2';
 const ASSETS = [
   './',
   './index.html',

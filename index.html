@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consulta · Historia clínica y supervisión</title>
+<title>Asesoría Terapéutica · Historia clínica y supervisión</title>
 <meta name="description" content="Historia clínica y supervisión para psicólogos: pacientes, sesiones, evolución y sugerencias de supervisión. Los datos quedan guardados solo en tu navegador.">
 <meta name="theme-color" content="#1f4d46">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Consulta">
-<meta property="og:title" content="Consulta · Historia clínica y supervisión">
+<meta property="og:site_name" content="Asesoría Terapéutica">
+<meta property="og:title" content="Asesoría Terapéutica · Historia clínica y supervisión">
 <meta property="og:description" content="Pacientes, historia clínica sesión a sesión y sugerencias de supervisión. Cada profesional trabaja con sus propios datos, guardados solo en su navegador.">
 <meta property="og:url" content="https://adinross-fruitcake.github.io/consulta/">
 <meta property="og:image" content="https://adinross-fruitcake.github.io/consulta/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Consulta · Historia clínica y supervisión">
+<meta name="twitter:title" content="Asesoría Terapéutica · Historia clínica y supervisión">
 <meta name="twitter:description" content="Pacientes, historia clínica sesión a sesión y sugerencias de supervisión. Datos privados en tu navegador.">
 <meta name="twitter:image" content="https://adinross-fruitcake.github.io/consulta/og-image.png">
 <link rel="canonical" href="https://adinross-fruitcake.github.io/consulta/">
@@ -72,7 +72,7 @@
   .brand{ display:flex; gap:12px; align-items:center; padding:0 8px 24px; }
   .brand-mark{ width:42px; height:42px; border-radius:13px; background:#f0c9a8; color:#173c36; display:grid; place-items:center; flex:0 0 auto; }
   .brand-mark svg{ width:23px; height:23px; }
-  .brand-name{ font-family:var(--serif); font-size:22px; line-height:1.1; color:#fff; letter-spacing:.01em; }
+  .brand-name{ font-family:var(--serif); font-size:19px; line-height:1.08; color:#fff; letter-spacing:.005em; }
   .brand-sub{ font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:#9fbcb5; margin-top:3px; }
   .nav-label{ font-size:10px; text-transform:uppercase; letter-spacing:.15em; color:#7fa39b; padding:0 12px; margin:8px 0 9px; font-weight:700; }
   .sidebar nav{ display:flex; flex-direction:column; gap:4px; }
@@ -555,7 +555,7 @@
     <div class="brand">
       <div class="brand-mark"><svg><use href="#i-brand"/></svg></div>
       <div>
-        <div class="brand-name">Consulta</div>
+        <div class="brand-name">Asesoría Terapéutica</div>
         <div class="brand-sub">Historia clínica</div>
       </div>
     </div>
@@ -572,6 +572,7 @@
       <div class="topbar-date"><span class="dot"></span><span id="today-label"></span></div>
       <div class="topbar-right">
         <span class="local-chip" title="Los datos se guardan únicamente en este navegador y dispositivo"><svg class="ico"><use href="#i-lock"/></svg><span>Datos locales</span></span>
+        <button class="icon-btn" id="install-btn" type="button" data-action="install-app" title="Instalar app en el celular" aria-label="Instalar app en el celular" hidden><svg class="ico"><use href="#i-download"/></svg></button>
         <button class="icon-btn" type="button" data-action="help" title="Guía rápida" aria-label="Guía rápida"><svg class="ico"><use href="#i-info"/></svg></button>
       </div>
     </div>
@@ -589,11 +590,12 @@
 'use strict';
 
 /* ============================================================
-   Consulta · Historia clínica y supervisión
+   Asesoría Terapéutica · Historia clínica y supervisión
    App local, sin dependencias. Los datos viven en localStorage.
    ============================================================ */
 
 const STORAGE_KEY = 'consulta_historia_v1';
+const PUBLIC_SHARE_URL = 'https://tinyurl.com/asesoriaterapeutica';
 const DEFAULT_SETTINGS = {
   professionalName: '',
   license: '',
@@ -2006,7 +2008,7 @@ function renderSettingsView() {
 function openHelp() {
   openModal(`<div class="modal-wrap"><div class="modal-card">
     <div class="modal-head">
-      <div><h3>Guía rápida</h3><p>Cómo usar Consulta en el día a día</p></div>
+      <div><h3>Guía rápida</h3><p>Cómo usar Asesoría Terapéutica en el día a día</p></div>
       <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
     </div>
     <div class="modal-body">
@@ -2055,9 +2057,7 @@ function maybeShowWelcome() {
 }
 
 async function copyAppLink() {
-  const url = /^https?:/.test(location.protocol)
-    ? location.origin + location.pathname.replace(/index\.html$/, '')
-    : 'https://adinross-fruitcake.github.io/consulta/';
+  const url = PUBLIC_SHARE_URL;
   try {
     await navigator.clipboard.writeText(url);
     toast('Enlace copiado al portapapeles');
@@ -2065,6 +2065,96 @@ async function copyAppLink() {
     window.prompt('Copiá el enlace de la app:', url);
   }
 }
+
+/* ---------- Instalar app ---------- */
+let deferredInstallPrompt = null;
+function isStandaloneMode() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function isIOSDevice() {
+  const ua = navigator.userAgent || '';
+  return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function isAndroidDevice() {
+  return /android/i.test(navigator.userAgent || '');
+}
+function updateInstallButton() {
+  const btn = $('#install-btn');
+  if (!btn) return;
+  if (isStandaloneMode()) { btn.hidden = true; return; }
+  if (deferredInstallPrompt || isIOSDevice() || isAndroidDevice()) btn.hidden = false;
+}
+function openInstallHelp() {
+  let steps;
+  if (isIOSDevice()) {
+    steps = [
+      'Abrí esta página en <b>Safari</b> (en iPhone/iPad).',
+      'Tocá el botón <b>Compartir</b>: el cuadrado con la flecha hacia arriba.',
+      'Deslizá y elegí <b>“Agregar a pantalla de inicio”</b>.',
+      'Tocá <b>“Agregar”</b>. La app queda como un ícono en tu celular y funciona sin conexión.'
+    ];
+  } else if (isAndroidDevice()) {
+    steps = [
+      'Abrí esta página en <b>Chrome</b>.',
+      'Tocá el menú de tres puntos <b>⋮</b> arriba a la derecha.',
+      'Elegí <b>“Instalar app”</b> o <b>“Agregar a pantalla de inicio”</b>.',
+      'Confirmá. La app queda como un ícono en tu celular y funciona sin conexión.'
+    ];
+  } else {
+    steps = [
+      'En <b>Chrome o Edge</b>, hacé clic en el ícono de instalar de la barra de direcciones (una pantallita con flecha) o en el menú <b>⋮ → “Instalar Asesoría Terapéutica”</b>.',
+      'También podés usar el botón de descarga <b>↓</b> cuando aparece arriba.',
+      'La app queda como un acceso directo y funciona sin conexión.'
+    ];
+  }
+  openModal(`<div class="modal-wrap"><div class="modal-card sm">
+    <div class="modal-head">
+      <div><div class="eyebrow" style="margin-bottom:4px">Instalar app</div><h3>${isIOSDevice() ? 'Instalar en iPhone o iPad' : isAndroidDevice() ? 'Instalar en Android' : 'Instalar en tu computadora'}</h3></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
+    </div>
+    <div class="modal-body" style="padding-bottom:18px">
+      <p style="font-size:13px;line-height:1.55;color:#3a4946;margin-bottom:14px">No necesitás buscarla en una tienda: se instala desde el navegador, como una app. Tus datos siguen guardados solo en este dispositivo.</p>
+      <ol class="help-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <p class="small" style="margin-bottom:4px">Si no ves la opción, asegurate de estar usando Safari (iPhone) o Chrome (Android) y de entrar desde el enlace https.</p>
+    </div>
+    <div class="modal-foot"><div class="foot-left"></div><div class="foot-right"><button class="btn primary" type="button" data-action="close-modal">Entendido</button></div></div>
+  </div></div>`);
+}
+async function installApp() {
+  if (isStandaloneMode()) return;
+  if (isIOSDevice()) {
+    openInstallHelp();
+    return;
+  }
+  if (deferredInstallPrompt) {
+    const promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        const btn = $('#install-btn'); if (btn) btn.hidden = true;
+        toast('App instalada en tu dispositivo');
+      } else {
+        updateInstallButton();
+      }
+    } catch (e) {
+      openInstallHelp();
+    }
+    return;
+  }
+  openInstallHelp();
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updateInstallButton();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const btn = $('#install-btn'); if (btn) btn.hidden = true;
+  toast('App instalada en tu dispositivo');
+});
 
 /* ---------- Datos de ejemplo ---------- */
 function demoSession(id, fecha, data) {
@@ -2376,28 +2466,28 @@ function render() {
   const viewEl = $('#view');
   if (ui.view === 'patients') {
     viewEl.innerHTML = renderPatientsView(suggestions);
-    document.title = 'Pacientes · Consulta';
+    document.title = 'Pacientes · Asesoría Terapéutica';
   } else if (ui.view === 'patient') {
     const p = getPatient(ui.patientId);
     if (!p) {
       ui.view = 'patients'; ui.patientId = null;
       viewEl.innerHTML = renderPatientsView(suggestions);
-      document.title = 'Pacientes · Consulta';
+      document.title = 'Pacientes · Asesoría Terapéutica';
       return;
     }
     viewEl.innerHTML = renderPatientView(p, suggestions);
-    document.title = `${fullName(p)} · Consulta`;
+    document.title = `${fullName(p)} · Asesoría Terapéutica`;
   } else if (ui.view === 'supervision') {
     viewEl.innerHTML = renderSupervisionView(suggestions);
-    document.title = 'Supervisión · Consulta';
+    document.title = 'Supervisión · Asesoría Terapéutica';
   } else if (ui.view === 'settings') {
     viewEl.innerHTML = renderSettingsView();
     bindSettingsForm();
-    document.title = 'Ajustes · Consulta';
+    document.title = 'Ajustes · Asesoría Terapéutica';
   } else {
     ui.view = 'patients';
     viewEl.innerHTML = renderPatientsView(suggestions);
-    document.title = 'Pacientes · Consulta';
+    document.title = 'Pacientes · Asesoría Terapéutica';
   }
 }
 
@@ -2463,6 +2553,7 @@ document.addEventListener('click', async e => {
   if (action === 'import-data') { $('#import-file').click(); return; }
   if (action === 'delete-all') { await deleteAll(); return; }
   if (action === 'help') { openHelp(); return; }
+  if (action === 'install-app') { await installApp(); return; }
   if (action === 'welcome-start') { closeModal(); return; }
   if (action === 'welcome-demo') { closeModal(); loadDemo(); return; }
   if (action === 'copy-link') { await copyAppLink(); return; }
@@ -2490,6 +2581,7 @@ if (!location.hash) {
   try { history.replaceState(null, '', '#pacientes'); } catch (e) { /* file:// puede bloquear replaceState */ }
 }
 handleRoute(true);
+updateInstallButton();
 setTimeout(maybeShowWelcome, 350);
 
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
