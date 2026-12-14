@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta · Historia clínica y supervisión</title>
+<meta name="description" content="Historia clínica y supervisión para psicólogos: pacientes, sesiones, evolución y sugerencias de supervisión. Los datos quedan guardados solo en tu navegador.">
+<meta name="theme-color" content="#1f4d46">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Consulta">
+<meta property="og:title" content="Consulta · Historia clínica y supervisión">
+<meta property="og:description" content="Pacientes, historia clínica sesión a sesión y sugerencias de supervisión. Cada profesional trabaja con sus propios datos, guardados solo en su navegador.">
+<meta property="og:url" content="https://adinross-fruitcake.github.io/consulta/">
+<meta property="og:image" content="https://adinross-fruitcake.github.io/consulta/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Consulta · Historia clínica y supervisión">
+<meta name="twitter:description" content="Pacientes, historia clínica sesión a sesión y sugerencias de supervisión. Datos privados en tu navegador.">
+<meta name="twitter:image" content="https://adinross-fruitcake.github.io/consulta/og-image.png">
+<link rel="canonical" href="https://adinross-fruitcake.github.io/consulta/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+  :root{
+    --bg:#f4f1ec;
+    --surface:#fffdfa;
+    --surface-2:#faf7f2;
+    --ink:#1d2a2a;
+    --ink-2:#33413f;
+    --muted:#6b7976;
+    --soft:#9aa7a3;
+    --line:#e6e0d7;
+    --line-strong:#d3c9bb;
+    --brand:#1f4d46;
+    --brand-dark:#153832;
+    --brand-soft:#e8f1ee;
+    --accent:#c26a4a;
+    --accent-soft:#fbeee7;
+    --gold:#b18a4b;
+    --warn:#9a651f;
+    --warn-soft:#fbf2e3;
+    --danger:#ad4641;
+    --danger-soft:#fbecea;
+    --ok:#2f7d5b;
+    --ok-soft:#e7f4ed;
+    --info:#3f6b8a;
+    --info-soft:#eaf1f7;
+    --radius:16px;
+    --serif:Georgia, "Times New Roman", serif;
+    --sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow:0 8px 24px rgba(30, 40, 38, .07);
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  button, input, select, textarea{ font:inherit; }
+  button{ color:inherit; }
+  a{ color:var(--brand); }
+  h1,h2,h3,h4,h5,p{ margin:0; }
+  .ico{ width:1.15em; height:1.15em; flex:0 0 auto; display:inline-block; vertical-align:-.18em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+  :focus-visible{ outline:2px solid #8fb1a9; outline-offset:2px; }
+
+  /* ---------- Estructura ---------- */
+  .app{ display:flex; min-height:100vh; }
+  .sidebar{ width:256px; flex:0 0 256px; background:linear-gradient(180deg,#193f39 0%,#112d29 100%); color:#e8f1ee; padding:26px 16px 20px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .brand{ display:flex; gap:12px; align-items:center; padding:0 8px 24px; }
+  .brand-mark{ width:42px; height:42px; border-radius:13px; background:#f0c9a8; color:#173c36; display:grid; place-items:center; flex:0 0 auto; }
+  .brand-mark svg{ width:23px; height:23px; }
+  .brand-name{ font-family:var(--serif); font-size:22px; line-height:1.1; color:#fff; letter-spacing:.01em; }
+  .brand-sub{ font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:#9fbcb5; margin-top:3px; }
+  .nav-label{ font-size:10px; text-transform:uppercase; letter-spacing:.15em; color:#7fa39b; padding:0 12px; margin:8px 0 9px; font-weight:700; }
+  .sidebar nav{ display:flex; flex-direction:column; gap:4px; }
+  .nav-item{ display:flex; align-items:center; gap:11px; width:100%; padding:10px 12px; color:#c7dcd6; text-decoration:none; font-size:13.5px; font-weight:600; border-radius:10px; transition:background .15s, color .15s; }
+  .nav-item:hover{ background:rgba(255,255,255,.07); color:#fff; }
+  .nav-item.active{ background:#f7efe5; color:#173c36; }
+  .nav-item .ico{ width:18px; height:18px; }
+  .nav-item .nav-badge{ margin-left:auto; background:#e8b48f; color:#3d2114; font-size:11px; font-weight:800; min-width:21px; height:21px; border-radius:99px; display:grid; place-items:center; padding:0 6px; }
+  .nav-item.active .nav-badge{ background:#c26a4a; color:#fff; }
+  .sidebar-foot{ margin-top:auto; padding:16px 8px 0; }
+  .foot-card{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:11px 12px; margin-bottom:12px; }
+  .foot-card .fc-top{ display:flex; align-items:center; gap:7px; font-size:10px; text-transform:uppercase; letter-spacing:.12em; font-weight:800; color:#9fbcb5; margin-bottom:4px; }
+  .foot-card .dot{ width:7px; height:7px; border-radius:50%; background:#d9a45a; }
+  .foot-card .dot.ok{ background:#75c59a; }
+  .foot-card .fc-text{ font-size:12px; color:#d5e4df; line-height:1.4; }
+  .foot-privacy{ display:flex; align-items:flex-start; gap:7px; font-size:11px; line-height:1.45; color:#8fafa7; }
+  .foot-privacy .ico{ width:14px; height:14px; margin-top:2px; }
+  .main{ flex:1; min-width:0; padding:22px 36px 64px; max-width:1560px; }
+  .topbar{ display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:24px; }
+  .topbar-date{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); font-weight:600; }
+  .topbar-date .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .topbar-right{ display:flex; align-items:center; gap:9px; }
+  .local-chip{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#49655f; background:#eaf1ed; border:1px solid #d7e3de; padding:6px 10px; border-radius:99px; }
+  .local-chip .ico{ width:13px; height:13px; }
+  .icon-btn{ width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer; display:grid; place-items:center; transition:all .15s; }
+  .icon-btn:hover{ color:var(--brand); border-color:#bfd1cb; background:#fff; }
+  .icon-btn .ico{ width:17px; height:17px; }
+
+  /* ---------- Tipografía y encabezados ---------- */
+  .page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:20px; flex-wrap:wrap; }
+  .eyebrow{ font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin-bottom:7px; }
+  .title{ font-family:var(--serif); font-weight:500; font-size:38px; line-height:1.08; letter-spacing:-.015em; color:var(--ink); }
+  .subtitle{ font-size:13.5px; color:var(--muted); margin-top:7px; max-width:640px; line-height:1.5; }
+  .muted{ color:var(--muted); }
+  .small{ font-size:12px; color:var(--muted); line-height:1.45; }
+
+  /* ---------- Botones ---------- */
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line-strong); background:#fff; color:var(--ink); padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; line-height:1.2; cursor:pointer; text-decoration:none; transition:background .15s, border-color .15s, box-shadow .15s, transform .15s; white-space:nowrap; }
+  .btn:hover{ background:#fbf8f3; border-color:#bfb3a2; }
+  .btn:active{ transform:translateY(1px); }
+  .btn.primary{ background:var(--brand); border-color:var(--brand); color:#fff; }
+  .btn.primary:hover{ background:#173f39; border-color:#173f39; }
+  .btn.accent{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.accent:hover{ background:#ac5a3d; border-color:#ac5a3d; }
+  .btn.ghost{ background:transparent; border-color:transparent; }
+  .btn.ghost:hover{ background:#ebe5dc; }
+  .btn.danger{ color:var(--danger); border-color:#ecc9c6; background:#fff; }
+  .btn.danger:hover{ background:var(--danger-soft); border-color:#dfaaa6; }
+  .btn.sm{ padding:6px 10px; font-size:12px; border-radius:8px; }
+  .btn.icon-only{ padding:7px; }
+  .btn .ico{ width:16px; height:16px; }
+  .link-btn{ background:none; border:0; padding:4px 6px; font-size:12px; color:var(--muted); cursor:pointer; display:inline-flex; gap:4px; align-items:center; border-radius:6px; text-decoration:none; }
+  .link-btn:hover{ background:#f1ece4; color:var(--ink); }
+  .link-btn.danger:hover{ background:var(--danger-soft); color:var(--danger); }
+  .link-btn .ico{ width:13px; height:13px; }
+
+  /* ---------- Aviso de ejemplo / sugerencia ---------- */
+  .demo-banner{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fdf4e8; border:1px solid #efd8b7; color:#6f4c1c; border-radius:12px; padding:10px 14px; font-size:12.5px; margin-bottom:16px; flex-wrap:wrap; }
+  .demo-banner b{ font-weight:800; }
+  .suggestion-banner{ display:flex; align-items:center; gap:13px; background:linear-gradient(120deg,#fff7ee,#fffdfa); border:1px solid #eed4ba; border-radius:14px; padding:13px 16px; margin-bottom:16px; text-decoration:none; color:inherit; transition:box-shadow .15s, border-color .15s; }
+  .suggestion-banner:hover{ border-color:#dcb894; box-shadow:var(--shadow); }
+  .suggestion-banner .sb-icon{ width:38px; height:38px; border-radius:11px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; flex:0 0 auto; }
+  .suggestion-banner .sb-icon .ico{ width:19px; height:19px; }
+  .suggestion-banner b{ display:block; font-size:13.5px; color:#5b351e; }
+  .suggestion-banner span{ font-size:12.5px; color:#7e5a3d; }
+  .suggestion-banner .go{ margin-left:auto; font-size:12.5px; font-weight:800; color:var(--accent); white-space:nowrap; }
+
+  /* ---------- Estadísticas ---------- */
+  .stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+  .stat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:17px 18px 15px; position:relative; overflow:hidden; text-align:left; }
+  .stat.clickable{ cursor:pointer; transition:box-shadow .15s, border-color .15s, transform .15s; }
+  .stat.clickable:hover{ border-color:#d2c6b5; box-shadow:var(--shadow); transform:translateY(-1px); }
+  .stat .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:800; padding-right:38px; }
+  .stat .v{ font-family:var(--serif); font-size:33px; line-height:1; margin-top:9px; color:var(--ink); }
+  .stat .s{ font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.35; }
+  .stat .stat-ico{ position:absolute; right:14px; top:14px; width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand); }
+  .stat .stat-ico .ico{ width:17px; height:17px; }
+  .stat.warn .stat-ico{ background:var(--warn-soft); color:var(--warn); }
+  .stat.accent .stat-ico{ background:var(--accent-soft); color:var(--accent); }
+  .stat.info .stat-ico{ background:var(--info-soft); color:var(--info); }
+
+  /* ---------- Listado de pacientes ---------- */
+  .list-toolbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .search{ position:relative; flex:0 1 300px; min-width:220px; }
+  .search .ico{ position:absolute; left:11px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--soft); }
+  .search input{ width:100%; padding:9px 12px 9px 34px; border:1px solid var(--line-strong); border-radius:10px; background:#fff; font-size:13px; color:var(--ink); }
+  .search input::placeholder{ color:var(--soft); }
+  .filters{ display:flex; gap:3px; background:#eae4da; padding:4px; border-radius:10px; flex-wrap:wrap; }
+  .filter{ padding:6px 11px; border:0; background:transparent; border-radius:8px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; }
+  .filter:hover{ color:var(--ink); }
+  .filter.active{ background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(20,30,28,.08); }
+  .list-meta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; color:var(--muted); }
+  .patient-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .patient-card{ display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; text-decoration:none; color:inherit; transition:border-color .15s, box-shadow .15s, transform .15s; }
+  .patient-card:hover{ border-color:#cdbfae; box-shadow:var(--shadow); transform:translateY(-1px); }
+  .pc-top{ display:flex; align-items:flex-start; gap:12px; }
+  .avatar{ width:44px; height:44px; border-radius:13px; background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; font-family:var(--serif); font-weight:700; font-size:16px; flex:0 0 auto; letter-spacing:.02em; }
+  .avatar.lg{ width:60px; height:60px; border-radius:16px; font-size:21px; }
+  .avatar.warm{ background:#f8e8dc; color:#9b5238; }
+  .avatar.sage{ background:#e4efe9; color:#2c6b57; }
+  .avatar.sky{ background:#e7eef5; color:#3f6b8a; }
+  .pc-title{ min-width:0; flex:1; }
+  .pc-name{ font-family:var(--serif); font-size:20px; line-height:1.2; color:var(--ink); display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .pc-meta{ font-size:12px; color:var(--muted); margin-top:3px; }
+  .status-dot{ display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; padding-top:3px; }
+  .status-dot::before{ content:""; width:7px; height:7px; border-radius:50%; background:#9aa7a3; }
+  .status-dot.activo::before{ background:#4f9c79; }
+  .status-dot.pausa::before{ background:#c79a4c; }
+  .status-dot.alta::before{ background:#9aa7a3; }
+  .pc-motivo{ font-size:13px; line-height:1.5; color:#3e4d4a; margin:12px 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:39px; }
+  .pc-badges{ display:flex; gap:6px; flex-wrap:wrap; min-height:24px; margin-bottom:11px; }
+  .pc-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px dashed var(--line); padding-top:11px; font-size:11.5px; color:var(--muted); flex-wrap:wrap; }
+  .pc-foot span{ display:inline-flex; align-items:center; gap:5px; }
+  .pc-foot .ico{ width:13px; height:13px; }
+  .badge{ display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border-radius:99px; font-size:10.5px; font-weight:800; line-height:1.25; background:#f0ece5; color:#5d6a67; white-space:nowrap; }
+  .badge .ico{ width:12px; height:12px; }
+  .badge.ok{ background:var(--ok-soft); color:var(--ok); }
+  .badge.warn{ background:var(--warn-soft); color:var(--warn); }
+  .badge.danger{ background:var(--danger-soft); color:var(--danger); }
+  .badge.info{ background:var(--info-soft); color:var(--info); }
+  .badge.brand{ background:var(--brand-soft); color:var(--brand); }
+  .badge.accent{ background:var(--accent-soft); color:#a45236; }
+
+  /* ---------- Vacíos ---------- */
+  .empty{ text-align:center; padding:46px 24px; background:var(--surface); border:1px dashed #d3c7b7; border-radius:20px; }
+  .empty-ill{ width:86px; height:86px; margin:0 auto 16px; border-radius:26px; background:linear-gradient(145deg,#e8f1ee,#f6ece1); display:grid; place-items:center; color:var(--brand); }
+  .empty-ill .ico{ width:38px; height:38px; }
+  .empty h3{ font-family:var(--serif); font-weight:500; font-size:25px; margin-bottom:7px; }
+  .empty p{ font-size:13.5px; color:var(--muted); max-width:480px; margin:0 auto 18px; line-height:1.55; }
+  .empty-actions{ display:flex; gap:9px; justify-content:center; flex-wrap:wrap; }
+  .empty.small-empty{ padding:30px 20px; }
+
+  /* ---------- Página del paciente ---------- */
+  .back-link{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted); text-decoration:none; margin-bottom:12px; }
+  .back-link:hover{ color:var(--brand); }
+  .back-link .ico{ width:15px; height:15px; }
+  .patient-hero{ background:linear-gradient(135deg,#1d4a43 0%,#12312d 100%); color:#fff; border-radius:20px; padding:24px 26px; display:flex; gap:18px; align-items:flex-start; position:relative; overflow:hidden; margin-bottom:18px; }
+  .patient-hero::after{ content:""; position:absolute; right:-70px; top:-90px; width:260px; height:260px; border:36px solid rgba(240,201,168,.12); border-radius:50%; pointer-events:none; }
+  .patient-hero::before{ content:""; position:absolute; right:120px; bottom:-80px; width:150px; height:150px; border:22px solid rgba(255,255,255,.045); border-radius:50%; pointer-events:none; }
+  .patient-hero .avatar{ background:#f4e5d4; color:#1b433d; }
+  .ph-main{ position:relative; z-index:1; min-width:0; flex:1; }
+  .ph-kicker{ font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#f2c3a3; margin-bottom:5px; }
+  .ph-name{ font-family:var(--serif); font-weight:500; font-size:33px; line-height:1.1; color:#fff; letter-spacing:-.01em; }
+  .ph-meta{ font-size:12.5px; color:#b9d2cc; margin-top:6px; }
+  .ph-motivo{ font-size:13.5px; line-height:1.55; color:#e6efec; margin-top:10px; max-width:760px; }
+  .ph-motivo b{ color:#fff; }
+  .ph-badges{ display:flex; gap:6px; flex-wrap:wrap; margin-top:11px; }
+  .hero-badge{ display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:99px; background:rgba(255,255,255,.1); color:#e8f1ee; border:1px solid rgba(255,255,255,.14); white-space:nowrap; }
+  .hero-badge.warn{ background:rgba(226,153,86,.2); border-color:rgba(240,170,105,.35); color:#ffd9b8; }
+  .hero-badge.danger{ background:rgba(190,80,74,.28); border-color:rgba(230,130,124,.35); color:#ffd1ce; }
+  .hero-badge .ico{ width:12px; height:12px; }
+  .head-actions{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; position:relative; z-index:1; align-self:flex-start; }
+  .patient-hero .btn{ background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.2); color:#fff; }
+  .patient-hero .btn:hover{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.3); }
+  .patient-hero .btn.primary{ background:#f0c9a8; border-color:#f0c9a8; color:#1b3d38; }
+  .patient-hero .btn.primary:hover{ background:#f6d6ba; border-color:#f6d6ba; }
+  .patient-layout{ display:grid; grid-template-columns:minmax(310px,380px) minmax(0,1fr); gap:18px; align-items:start; }
+  .panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 17px; margin-bottom:14px; }
+  .panel-title{ font-size:10.5px; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); font-weight:800; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .panel-title .ico{ width:15px; height:15px; color:var(--soft); }
+  .panel .btn.full{ width:100%; margin-top:11px; }
+  .kv{ display:grid; grid-template-columns:118px 1fr; gap:8px 10px; font-size:12.5px; margin:0; }
+  .kv dt{ color:var(--muted); }
+  .kv dd{ margin:0; color:var(--ink-2); overflow-wrap:anywhere; }
+  .kv + .kv{ margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+  .field-block{ margin-top:13px; padding-top:13px; border-top:1px dashed var(--line); }
+  .field-block:first-of-type{ margin-top:0; padding-top:0; border-top:0; }
+  .field-block h4{ font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:4px; font-weight:800; }
+  .field-block p{ font-size:13px; line-height:1.55; color:#2f3d3b; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .muted-note{ font-size:12.5px; color:var(--muted); line-height:1.5; margin-top:10px; }
+  .sup-status{ border-radius:12px; padding:12px 13px; font-size:12.5px; line-height:1.45; margin-bottom:4px; }
+  .sup-status.due{ background:var(--warn-soft); border:1px solid #ecd5b3; color:#6b4716; }
+  .sup-status.high{ background:var(--danger-soft); border:1px solid #edc8c4; color:#7c2d29; }
+  .sup-status.ok{ background:var(--ok-soft); border:1px solid #c4e1d2; color:#1f5a40; }
+  .sup-status b.st{ display:flex; align-items:center; gap:6px; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+  .sup-status .ico{ width:14px; height:14px; }
+  .sup-status ul{ margin:6px 0 0; padding-left:17px; }
+  .sup-status li{ margin-bottom:2px; }
+  .sup-entry{ border-top:1px dashed var(--line); padding-top:11px; margin-top:11px; font-size:12.5px; }
+  .sup-entry:first-of-type{ border-top:0; padding-top:0; margin-top:0; }
+  .sup-entry-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:3px; flex-wrap:wrap; }
+  .sup-entry-head b{ font-size:12.5px; color:var(--ink); }
+  .sup-entry .sup-date{ color:var(--muted); font-size:11.5px; }
+  .sup-entry p{ color:#3b4a47; line-height:1.5; margin-top:4px; }
+  .sup-entry p b{ color:var(--ink-2); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+  .sup-entry-actions{ display:flex; gap:2px; margin-left:auto; }
+
+  /* ---------- Historia clínica ---------- */
+  .clinical{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px 22px; }
+  .clinical-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom:4px; }
+  .clinical-head h2{ font-family:var(--serif); font-weight:500; font-size:25px; line-height:1.15; color:var(--ink); }
+  .clinical-head p{ font-size:12px; color:var(--muted); margin-top:3px; }
+  .timeline{ position:relative; margin-top:18px; padding-left:23px; }
+  .timeline::before{ content:""; position:absolute; left:5px; top:7px; bottom:10px; width:2px; background:linear-gradient(#cfc4b4,#eee8de); border-radius:2px; }
+  .session{ position:relative; padding-bottom:18px; }
+  .session:last-child{ padding-bottom:0; }
+  .session::before{ content:""; position:absolute; left:-23px; top:7px; width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--brand); box-shadow:0 0 0 3px var(--surface); }
+  .session.flagged::before{ border-color:var(--accent); background:var(--accent-soft); }
+  .session.nonattended::before{ border-color:#b7b0a6; background:#fff; }
+  .session-card{ border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 15px 13px; }
+  .session.flagged .session-card{ border-color:#ebcbb8; background:#fffdfb; }
+  .session-top{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+  .session-title{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .session-title b{ font-size:13.5px; color:var(--ink); }
+  .session-title span{ font-size:12px; color:var(--muted); }
+  .session-top .badges{ align-items:center; }
+  .session-actions{ display:flex; gap:2px; margin-left:auto; align-items:center; }
+  .session-fields{ display:grid; gap:10px; margin-top:11px; }
+  .sf h5{ font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); margin-bottom:2px; font-weight:800; }
+  .sf p{ font-size:13px; line-height:1.55; color:#33413f; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .sf.evo p{ font-size:13.5px; color:var(--ink); }
+  .sf.alert{ background:var(--warn-soft); border-left:3px solid var(--warn); padding:8px 10px; border-radius:0 8px 8px 0; font-size:12.5px; color:#6b4716; }
+  .sf.alert.danger{ background:var(--danger-soft); border-left-color:var(--danger); color:#7c2d29; }
+  .sf.alert b{ font-weight:800; }
+  .session-empty{ text-align:center; padding:30px 18px; border:1px dashed #d8cdbf; border-radius:14px; margin-top:16px; }
+  .session-empty .empty-ill{ width:56px; height:56px; border-radius:18px; margin-bottom:11px; }
+  .session-empty .empty-ill .ico{ width:25px; height:25px; }
+  .session-empty h3{ font-family:var(--serif); font-weight:500; font-size:21px; margin-bottom:5px; }
+  .session-empty p{ font-size:13px; color:var(--muted); max-width:380px; margin:0 auto 14px; line-height:1.5; }
+
+  /* ---------- Supervisión ---------- */
+  .criteria-strip{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:#fbf8f3; border:1px solid var(--line); border-radius:14px; padding:11px 14px; margin-bottom:18px; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  .criteria-strip b{ color:var(--ink-2); }
+  .criteria-strip .crit-chip{ display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--line); border-radius:99px; padding:4px 9px; font-size:11.5px; color:#50605d; font-weight:600; }
+  .criteria-strip .ico{ width:13px; height:13px; }
+  .sugg-list{ display:flex; flex-direction:column; gap:12px; margin-bottom:26px; }
+  .suggestion{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:17px 18px; display:flex; gap:16px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+  .suggestion.high{ border-left:4px solid var(--danger); }
+  .suggestion.medium{ border-left:4px solid var(--gold); }
+  .suggestion-main{ display:flex; gap:13px; flex:1; min-width:260px; }
+  .suggestion-body{ min-width:0; flex:1; }
+  .sugg-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .sugg-head h3{ font-family:var(--serif); font-weight:500; font-size:21px; line-height:1.2; }
+  .sugg-sub{ font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .sugg-reasons{ display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+  .reason{ display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; padding:4px 8px; border-radius:8px; line-height:1.3; }
+  .reason .ico{ width:12px; height:12px; }
+  .reason.danger{ background:var(--danger-soft); color:#8d342f; }
+  .reason.warn{ background:var(--warn-soft); color:#7d561c; }
+  .reason.info{ background:var(--info-soft); color:#335d7a; }
+  .reason.neutral{ background:#f0ece5; color:#56635f; }
+  .sugg-context{ margin-top:10px; background:#faf7f2; border:1px solid #eee7dc; border-radius:10px; padding:9px 11px; font-size:12px; color:#465350; line-height:1.5; }
+  .sugg-context b{ color:var(--ink-2); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .sugg-context p{ margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .sugg-actions{ display:flex; flex-direction:column; gap:7px; min-width:172px; }
+  .section-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:11px; flex-wrap:wrap; }
+  .section-head h2{ font-family:var(--serif); font-weight:500; font-size:25px; }
+  .section-head p{ font-size:12px; color:var(--muted); }
+  .sup-log{ display:flex; flex-direction:column; gap:8px; }
+  .sup-row{ display:flex; gap:12px; align-items:flex-start; justify-content:space-between; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; flex-wrap:wrap; }
+  .sup-row-main{ flex:1; min-width:240px; }
+  .sup-row-main b{ font-size:13px; }
+  .sup-row-main .sr-meta{ font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .sup-row-main p{ font-size:12.5px; color:#3f4d4a; margin-top:5px; line-height:1.5; white-space:pre-wrap; }
+  .ok-panel{ display:flex; align-items:center; gap:12px; background:var(--ok-soft); border:1px solid #c5e1d3; border-radius:14px; padding:16px 18px; color:#1f5a40; margin-bottom:24px; }
+  .ok-panel .ok-ico{ width:38px; height:38px; border-radius:11px; background:#fff; display:grid; place-items:center; flex:0 0 auto; }
+  .ok-panel .ok-ico .ico{ width:19px; height:19px; }
+  .ok-panel b{ display:block; font-size:13.5px; }
+  .ok-panel span{ font-size:12.5px; line-height:1.45; }
+
+  /* ---------- Ajustes ---------- */
+  .settings-grid{ display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:18px; align-items:start; }
+  .form-section{ border:0; padding:0; margin:0 0 20px; min-width:0; }
+  .form-section:last-child{ margin-bottom:0; }
+  .form-section > legend, .form-section-title{ display:block; width:100%; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.11em; color:var(--accent); padding:0; margin:0 0 10px; }
+  .form-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 14px; }
+  .form-grid.three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .field{ min-width:0; }
+  .field.full{ grid-column:1/-1; }
+  .field label{ display:block; font-size:11.5px; font-weight:700; color:#3f4e4b; margin-bottom:5px; }
+  .field label .opt{ font-weight:500; color:var(--soft); font-size:11px; }
+  .input, select.input, textarea.input{ width:100%; border:1px solid #d8cfc2; background:#fff; border-radius:10px; padding:9px 11px; font-size:13.5px; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s; }
+  .input::placeholder{ color:#a9b3b0; }
+  .input:focus{ border-color:#8fb1a9; box-shadow:0 0 0 3px rgba(31,77,70,.1); }
+  textarea.input{ resize:vertical; min-height:76px; line-height:1.5; }
+  .input.mono{ font-variant-numeric:tabular-nums; }
+  .hint{ font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .checkbox{ display:flex; align-items:flex-start; gap:9px; font-size:12.5px; color:#33413f; cursor:pointer; background:#fbf8f3; border:1px solid var(--line); padding:10px 12px; border-radius:10px; line-height:1.4; }
+  .checkbox input{ width:16px; height:16px; margin:1px 0 0; accent-color:var(--brand); flex:0 0 auto; }
+  .checkbox b{ display:block; font-size:12.5px; }
+  .checkbox span{ display:block; font-size:11.5px; color:var(--muted); }
+  .field label.checkbox{ display:flex; align-items:flex-start; gap:9px; font-size:12.5px; font-weight:400; color:#33413f; margin-bottom:0; background:#fbf8f3; border:1px solid var(--line); padding:10px 12px; border-radius:10px; cursor:pointer; line-height:1.4; }
+  .field label.checkbox input{ width:16px; height:16px; margin:1px 0 0; accent-color:var(--brand); flex:0 0 auto; }
+  .field label.checkbox > span{ display:block; font-size:12.5px; color:#33413f; }
+  .field label.checkbox b{ display:block; font-size:12.5px; color:#33413f; }
+  .field label.checkbox span span{ display:block; font-size:11.5px; color:var(--muted); font-weight:400; }
+  body:has(dialog[open]){ overflow:hidden; }
+  .settings-actions{ display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:16px; }
+  .form-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px; margin-bottom:14px; }
+  .form-card h3{ font-family:var(--serif); font-weight:500; font-size:21px; margin-bottom:4px; }
+  .form-card .card-desc{ font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:15px; }
+  .stat-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .mini-pill{ display:inline-flex; align-items:center; gap:6px; background:#f7f3ec; border:1px solid var(--line); border-radius:10px; padding:7px 10px; font-size:11.5px; color:var(--muted); }
+  .mini-pill b{ color:var(--ink-2); }
+  .backup-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .privacy-box{ background:#f3f7f5; border:1px solid #d5e3de; border-radius:14px; padding:15px 16px; font-size:12.5px; color:#3b544e; line-height:1.55; margin-bottom:14px; }
+  .privacy-box b{ color:#1f4d46; }
+  .privacy-box ul{ margin:7px 0 0; padding-left:18px; }
+  .privacy-box li{ margin-bottom:4px; }
+  .danger-zone{ border:1px solid #ecd0cd; background:#fffafa; border-radius:14px; padding:15px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .danger-zone b{ display:block; font-size:13px; color:#7c2d29; }
+  .danger-zone span{ display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+
+  /* ---------- Modales ---------- */
+  dialog.modal{ position:fixed; inset:0; margin:0; padding:0; border:0; background:transparent; max-width:none; max-height:none; width:100vw; height:100vh; overflow:hidden; }
+  dialog.modal::backdrop{ background:rgba(14,32,28,.56); backdrop-filter:blur(3px); }
+  .modal-wrap{ position:absolute; inset:0; overflow-y:auto; display:flex; align-items:flex-start; justify-content:center; padding:26px 16px; }
+  .modal-card{ background:var(--surface); border-radius:20px; width:min(780px,100%); margin:auto; box-shadow:0 24px 70px rgba(8,24,21,.32); border:1px solid rgba(255,255,255,.5); overflow:visible; }
+  .modal-card.sm{ width:min(460px,100%); }
+  .modal-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:20px 24px 15px; border-bottom:1px solid var(--line); background:var(--surface); border-radius:20px 20px 0 0; }
+  .modal-head h3{ font-family:var(--serif); font-weight:500; font-size:24px; line-height:1.15; color:var(--ink); }
+  .modal-head p{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+  .modal-close{ width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--muted); display:grid; place-items:center; cursor:pointer; flex:0 0 auto; }
+  .modal-close:hover{ background:#f6f1e9; color:var(--ink); }
+  .modal-close .ico{ width:15px; height:15px; }
+  .modal-body{ padding:20px 24px 6px; }
+  .modal-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 24px; border-top:1px solid var(--line); background:var(--surface); flex-wrap:wrap; position:sticky; bottom:0; z-index:3; border-radius:0 0 20px 20px; }
+  .modal-foot .foot-right{ display:flex; gap:8px; margin-left:auto; flex-wrap:wrap; }
+  .modal-foot .foot-left{ display:flex; gap:8px; }
+  .form-error{ display:none; background:var(--danger-soft); border:1px solid #edc8c4; color:#7c2d29; border-radius:10px; padding:9px 12px; font-size:12.5px; margin-bottom:14px; }
+  .form-error.show{ display:block; }
+  .confirm-card{ padding:24px 24px 20px; }
+  .confirm-icon{ width:46px; height:46px; border-radius:14px; display:grid; place-items:center; margin-bottom:13px; background:var(--danger-soft); color:var(--danger); }
+  .confirm-icon .ico{ width:22px; height:22px; }
+  .confirm-card h3{ font-family:var(--serif); font-weight:500; font-size:23px; margin-bottom:6px; }
+  .confirm-card p{ font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:18px; }
+  .confirm-actions{ display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+
+  /* ---------- Toast ---------- */
+  .toast-wrap{ position:fixed; right:22px; bottom:22px; z-index:9999; display:flex; flex-direction:column; gap:8px; align-items:flex-end; pointer-events:none; }
+  .toast{ background:#173c36; color:#fff; padding:11px 15px; border-radius:11px; font-size:13px; font-weight:600; box-shadow:0 10px 30px rgba(8,24,21,.25); display:flex; gap:8px; align-items:center; max-width:360px; animation:toastIn .22s ease-out; }
+  .toast.error{ background:#8d3b36; }
+  .toast .ico{ width:16px; height:16px; }
+  @keyframes toastIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- Ayuda ---------- */
+  .help-steps{ margin:0; padding:0; list-style:none; counter-reset:h; }
+  .help-steps li{ counter-increment:h; position:relative; padding-left:38px; margin-bottom:15px; font-size:13px; color:#3c4b48; line-height:1.55; }
+  .help-steps li::before{ content:counter(h); position:absolute; left:0; top:1px; width:25px; height:25px; border-radius:50%; background:var(--brand-soft); color:var(--brand); font-size:12px; font-weight:800; display:grid; place-items:center; }
+  .help-steps b{ color:var(--ink); }
+
+  /* ---------- Impresión ---------- */
+  #print-area{ display:none; }
+  @media print{
+    @page{ size:A4; margin:15mm 14mm 17mm; }
+    html, body{ background:#fff !important; }
+    body{ font-size:10pt; color:#111; }
+    body.printing .app, body.printing dialog, body.printing .toast-wrap{ display:none !important; }
+    .printing #print-area, #print-area{ display:block !important; }
+    .p-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; border-bottom:2px solid #1f4d46; padding-bottom:9px; margin-bottom:14px; }
+    .p-brand{ font-family:Georgia,serif; font-size:19pt; color:#1f4d46; line-height:1.1; }
+    .p-prof{ font-size:9pt; color:#444; margin-top:3px; }
+    .p-printed{ font-size:8.5pt; color:#555; text-align:right; line-height:1.45; }
+    .p-name{ font-family:Georgia,serif; font-size:23pt; font-weight:500; line-height:1.1; margin-bottom:3px; }
+    .p-meta{ font-size:9.5pt; color:#444; margin-bottom:10px; }
+    .p-section{ margin-top:15px; }
+    .p-section-title{ font-size:9.5pt; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#1f4d46; border-bottom:1px solid #cfc7ba; padding-bottom:4px; margin-bottom:9px; break-after:avoid; }
+    .p-box{ border:1px solid #d8d1c5; border-radius:6px; padding:9px 11px; margin-bottom:8px; }
+    .p-box p{ font-size:10pt; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .p-label{ font-size:8pt; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:#666; margin-bottom:2px; }
+    .p-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px 22px; margin-bottom:10px; }
+    .p-kv{ display:grid; grid-template-columns:34mm 1fr; gap:4px 8px; font-size:9.5pt; line-height:1.45; margin:0; }
+    .p-kv dt{ color:#555; }
+    .p-kv dd{ margin:0; overflow-wrap:anywhere; }
+    .p-session{ border:1px solid #d8d1c5; border-radius:6px; padding:9px 11px; margin-bottom:8px; break-inside:avoid; }
+    .p-session-head{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; border-bottom:1px dashed #d8d1c5; padding-bottom:5px; margin-bottom:7px; }
+    .p-session-head b{ font-size:10.5pt; color:#1f4d46; }
+    .p-session-head span{ font-size:8.5pt; color:#555; text-align:right; line-height:1.35; }
+    .p-field{ margin-bottom:6px; }
+    .p-field:last-child{ margin-bottom:0; }
+    .p-field h5{ font-size:7.8pt; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:#666; margin:0 0 1px; }
+    .p-field p{ font-size:9.5pt; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .p-flag{ display:inline-block; font-size:7.8pt; font-weight:800; text-transform:uppercase; letter-spacing:.05em; background:#f3ead9; color:#6b4716; border:1px solid #e3d0b0; border-radius:99px; padding:2px 7px; margin-top:4px; }
+    .p-empty{ font-size:9.5pt; color:#666; font-style:italic; }
+    .p-footer{ margin-top:18px; border-top:1px solid #cfc7ba; padding-top:7px; font-size:8pt; color:#666; text-align:center; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1120px){
+    .patient-layout{ grid-template-columns:1fr; }
+    .settings-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width:860px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; flex:0 0 auto; height:auto; position:sticky; top:0; z-index:50; flex-direction:row; align-items:center; gap:8px; padding:9px 12px; overflow-x:auto; overflow-y:hidden; }
+    .brand{ padding:0 4px 0 0; flex:0 0 auto; }
+    .brand-mark{ width:34px; height:34px; border-radius:10px; }
+    .brand-name{ font-size:18px; }
+    .brand-sub{ display:none; }
+    .nav-label{ display:none; }
+    .sidebar nav{ flex-direction:row; gap:3px; }
+    .nav-item{ padding:7px 10px; font-size:12.5px; border-radius:9px; white-space:nowrap; gap:6px; }
+    .nav-item .ico{ width:15px; height:15px; }
+    .sidebar-foot{ display:none; }
+    .main{ padding:16px 15px 54px; }
+    .topbar{ margin-bottom:16px; }
+    .local-chip span{ display:none; }
+    .local-chip{ padding:6px; }
+    .title{ font-size:30px; }
+    .patient-grid{ grid-template-columns:1fr; }
+    .patient-hero{ flex-wrap:wrap; padding:18px; }
+    .patient-hero .avatar{ width:50px; height:50px; border-radius:14px; font-size:18px; }
+    .ph-name{ font-size:28px; }
+    .head-actions{ width:100%; justify-content:flex-start; margin-top:2px; }
+    .suggestion{ flex-direction:column; }
+    .sugg-actions{ flex-direction:row; flex-wrap:wrap; width:100%; }
+    .sugg-actions .btn{ flex:1; }
+    .stats{ gap:10px; }
+    .stat{ padding:14px; }
+    .stat .v{ font-size:27px; }
+    .modal-wrap{ padding:0; }
+    .modal-card{ border-radius:0; min-height:100vh; width:100%; }
+    .modal-head{ padding:16px 18px 12px; border-radius:0; }
+    .modal-body{ padding:16px 18px 4px; }
+    .modal-foot{ padding:12px 18px; border-radius:0; position:sticky; bottom:0; z-index:3; }
+    .form-grid, .form-grid.three{ grid-template-columns:1fr; }
+    .form-card, .panel, .clinical{ padding:15px; }
+    .clinical-head .btn{ width:100%; }
+    .toast-wrap{ left:14px; right:14px; bottom:14px; align-items:stretch; }
+    .toast{ max-width:none; }
+    .demo-banner{ align-items:flex-start; }
+    .demo-banner > span{ display:block !important; }
+    .demo-banner .btn{ align-self:flex-start; }
+  }
+  @media (max-width:520px){
+    .stats{ grid-template-columns:1fr 1fr; }
+    .filters{ width:100%; }
+    .filter{ flex:1; }
+    .search{ flex:1 1 100%; }
+    .patient-hero .head-actions .btn{ flex:1; }
+    .list-toolbar{ align-items:stretch; }
+    .sidebar{ padding:8px 10px; gap:5px; }
+    .brand{ padding-right:2px; }
+    .brand-name{ display:none; }
+    .nav-item{ padding:7px 8px; font-size:12px; gap:5px; }
+    .nav-item .nav-badge{ min-width:18px; height:18px; font-size:10px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V15A2.5 2.5 0 0 1 4 12.5z"/><path d="M8 8.5h8M8 11.5h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 15.5l.6 1.7L7.3 18l-1.7.6L5 20.3l-.6-1.7L2.7 18l1.7-.8z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.6.66 1.03 1.27 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M8 11h8M8 15h5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg><use href="#i-brand"/></svg></div>
+      <div>
+        <div class="brand-name">Consulta</div>
+        <div class="brand-sub">Historia clínica</div>
+      </div>
+    </div>
+    <div class="nav-label">Consultorio</div>
+    <nav aria-label="Navegación principal">
+      <a class="nav-item" href="#pacientes" data-nav="patients"><svg class="ico"><use href="#i-users"/></svg><span>Pacientes</span></a>
+      <a class="nav-item" href="#supervision" data-nav="supervision"><svg class="ico"><use href="#i-sparkles"/></svg><span>Supervisión</span><span class="nav-badge" id="nav-sup-count" hidden>0</span></a>
+      <a class="nav-item" href="#ajustes" data-nav="settings"><svg class="ico"><use href="#i-settings"/></svg><span>Ajustes</span></a>
+    </nav>
+    <div class="sidebar-foot" id="sidebar-foot"></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-date"><span class="dot"></span><span id="today-label"></span></div>
+      <div class="topbar-right">
+        <span class="local-chip" title="Los datos se guardan únicamente en este navegador y dispositivo"><svg class="ico"><use href="#i-lock"/></svg><span>Datos locales</span></span>
+        <button class="icon-btn" type="button" data-action="help" title="Guía rápida" aria-label="Guía rápida"><svg class="ico"><use href="#i-info"/></svg></button>
+      </div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="modal" class="modal" aria-label="Formulario"></dialog>
+<dialog id="confirm" class="modal" aria-label="Confirmación"></dialog>
+<div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<div id="print-area"></div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   Consulta · Historia clínica y supervisión
+   App local, sin dependencias. Los datos viven en localStorage.
+   ============================================================ */
+
+const STORAGE_KEY = 'consulta_historia_v1';
+const DEFAULT_SETTINGS = {
+  professionalName: '',
+  license: '',
+  defaultSupervisor: '',
+  supervisionDays: 30,
+  sessionsThreshold: 4,
+  complicationDays: 30,
+  inactivityDays: 21,
+  lastBackup: null
+};
+const ATTENDANCE = ['Asistió', 'Ausente', 'Canceló'];
+const MODALITIES = ['Presencial', 'Virtual', 'Telefónica'];
+const PATIENT_STATES = { activo: 'Activo', pausa: 'En pausa', alta: 'Alta' };
+const RISK_LEVELS = { bajo: 'Bajo', medio: 'Medio', alto: 'Alto' };
+const COMPLICATIONS = {
+  ninguna: 'Sin complicaciones',
+  estancamiento: 'Estancamiento / meseta',
+  riesgo: 'Indicadores de riesgo',
+  encuadre: 'Dificultad con el encuadre',
+  diagnostica: 'Duda diagnóstica',
+  derivacion: 'Necesidad de derivación / interconsulta',
+  otra: 'Otra situación'
+};
+const SEVERE_COMPLICATIONS = ['riesgo', 'derivacion', 'diagnostica'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/* ---------- Utilidades ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const pad2 = n => String(n).padStart(2, '0');
+
+function icon(name, cls = '') {
+  return `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+}
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function nl2br(value) {
+  return esc(value).replace(/\r?\n/g, '<br>');
+}
+function str(value) {
+  return value == null ? '' : String(value).trim();
+}
+function clampInt(value, fallback, min, max) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+function uid(prefix = 'id') {
+  try {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return `${prefix}_${window.crypto.randomUUID()}`;
+    }
+  } catch (e) { /* fallback */ }
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
+}
+function normalizeText(value) {
+  return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function capitalize(value) {
+  return value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+}
+
+/* ---------- Fechas ---------- */
+function isoFromDate(d) {
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+function todayISO() {
+  return isoFromDate(new Date());
+}
+function parseISO(value) {
+  if (!value) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return isNaN(d.getTime()) ? null : d;
+}
+function daysAgoISO(n) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - n);
+  return isoFromDate(d);
+}
+function daysBetween(fromISO, toISO) {
+  const a = parseISO(fromISO);
+  const b = parseISO(toISO);
+  if (!a || !b) return null;
+  return Math.round((b - a) / 86400000);
+}
+function fmtDate(iso, style = 'short') {
+  const d = parseISO(iso);
+  if (!d) return '—';
+  if (style === 'long') return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+  return `${d.getDate()} ${MESES_CORTOS[d.getMonth()]} ${d.getFullYear()}`;
+}
+function todayLong() {
+  const d = new Date();
+  return capitalize(`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`);
+}
+function relDays(iso) {
+  const diff = daysBetween(iso, todayISO());
+  if (diff === null) return '';
+  if (diff === 0) return 'hoy';
+  if (diff === 1) return 'ayer';
+  if (diff < 0) return `en ${Math.abs(diff)} días`;
+  if (diff < 60) return `hace ${diff} días`;
+  if (diff < 365) {
+    const m = Math.round(diff / 30);
+    return `hace ${m} ${m === 1 ? 'mes' : 'meses'}`;
+  }
+  const y = Math.floor(diff / 365);
+  return `hace ${y} ${y === 1 ? 'año' : 'años'}`;
+}
+function ageFrom(iso) {
+  const birth = parseISO(iso);
+  if (!birth) return '';
+  const now = new Date();
+  let years = now.getFullYear() - birth.getFullYear();
+  let months = now.getMonth() - birth.getMonth();
+  if (now.getDate() < birth.getDate()) months -= 1;
+  if (months < 0) { years -= 1; months += 12; }
+  if (years >= 2) return `${years} años`;
+  if (years === 1) return months > 0 ? `1 año y ${months} ${months === 1 ? 'mes' : 'meses'}` : '1 año';
+  const totalMonths = Math.max(0, years * 12 + months);
+  if (totalMonths <= 0) return 'menos de 1 mes';
+  return `${totalMonths} ${totalMonths === 1 ? 'mes' : 'meses'}`;
+}
+
+/* ---------- Estado y normalización ---------- */
+function blankState() {
+  return { version: 1, settings: { ...DEFAULT_SETTINGS }, patients: [] };
+}
+function normalizeSettings(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  return {
+    professionalName: str(r.professionalName),
+    license: str(r.license),
+    defaultSupervisor: str(r.defaultSupervisor),
+    supervisionDays: clampInt(r.supervisionDays, DEFAULT_SETTINGS.supervisionDays, 7, 365),
+    sessionsThreshold: clampInt(r.sessionsThreshold, DEFAULT_SETTINGS.sessionsThreshold, 1, 50),
+    complicationDays: clampInt(r.complicationDays, DEFAULT_SETTINGS.complicationDays, 7, 365),
+    inactivityDays: clampInt(r.inactivityDays, DEFAULT_SETTINGS.inactivityDays, 7, 180),
+    lastBackup: parseISO(r.lastBackup) ? String(r.lastBackup).slice(0, 10) : null
+  };
+}
+function normalizeSession(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  if (!parseISO(r.fecha)) return null;
+  return {
+    id: str(r.id) || uid('ses'),
+    fecha: String(r.fecha).slice(0, 10),
+    asistencia: ATTENDANCE.includes(r.asistencia) ? r.asistencia : 'Asistió',
+    modalidad: MODALITIES.includes(r.modalidad) ? r.modalidad : 'Presencial',
+    temas: str(r.temas),
+    evolucion: str(r.evolucion),
+    notas: str(r.notas),
+    tareas: str(r.tareas),
+    complicacion: Object.prototype.hasOwnProperty.call(COMPLICATIONS, r.complicacion) ? r.complicacion : 'ninguna',
+    paraSupervision: !!r.paraSupervision,
+    createdAt: str(r.createdAt) || new Date().toISOString(),
+    updatedAt: str(r.updatedAt) || new Date().toISOString()
+  };
+}
+function normalizeSupervision(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  if (!parseISO(r.fecha)) return null;
+  return {
+    id: str(r.id) || uid('sup'),
+    fecha: String(r.fecha).slice(0, 10),
+    supervisor: str(r.supervisor),
+    temas: str(r.temas),
+    acuerdos: str(r.acuerdos),
+    createdAt: str(r.createdAt) || new Date().toISOString()
+  };
+}
+function normalizePatient(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  const now = new Date().toISOString();
+  return {
+    id: str(r.id) || uid('pac'),
+    createdAt: str(r.createdAt) || now,
+    updatedAt: str(r.updatedAt) || now,
+    nombre: str(r.nombre),
+    apellido: str(r.apellido),
+    dni: str(r.dni),
+    fechaNacimiento: parseISO(r.fechaNacimiento) ? String(r.fechaNacimiento).slice(0, 10) : '',
+    genero: str(r.genero),
+    telefono: str(r.telefono),
+    email: str(r.email),
+    direccion: str(r.direccion),
+    ocupacion: str(r.ocupacion),
+    estudios: str(r.estudios),
+    obraSocial: str(r.obraSocial),
+    emergenciaNombre: str(r.emergenciaNombre),
+    emergenciaTelefono: str(r.emergenciaTelefono),
+    emergenciaVinculo: str(r.emergenciaVinculo),
+    fechaEntrevistaInicial: parseISO(r.fechaEntrevistaInicial) ? String(r.fechaEntrevistaInicial).slice(0, 10) : '',
+    motivoConsulta: str(r.motivoConsulta),
+    antecedentes: str(r.antecedentes),
+    diagnosticoPresuntivo: str(r.diagnosticoPresuntivo),
+    objetivos: str(r.objetivos),
+    modalidad: MODALITIES.includes(r.modalidad) ? r.modalidad : 'Presencial',
+    frecuencia: str(r.frecuencia) || 'Semanal',
+    estado: PATIENT_STATES[r.estado] ? r.estado : 'activo',
+    riesgo: RISK_LEVELS[r.riesgo] ? r.riesgo : 'bajo',
+    demo: !!r.demo,
+    sessions: Array.isArray(r.sessions) ? r.sessions.map(normalizeSession).filter(Boolean) : [],
+    supervisions: Array.isArray(r.supervisions) ? r.supervisions.map(normalizeSupervision).filter(Boolean) : []
+  };
+}
+function normalizeState(raw) {
+  const r = raw && typeof raw === 'object' ? raw : {};
+  return {
+    version: 1,
+    settings: normalizeSettings(r.settings),
+    patients: Array.isArray(r.patients) ? r.patients.map(normalizePatient).filter(Boolean) : []
+  };
+}
+
+let storageOK = true;
+try {
+  const testKey = '__consulta_test__';
+  localStorage.setItem(testKey, '1');
+  localStorage.removeItem(testKey);
+} catch (e) {
+  storageOK = false;
+}
+
+let state = blankState();
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) state = normalizeState(JSON.parse(raw));
+} catch (e) {
+  console.warn('No se pudo leer el almacenamiento local', e);
+  storageOK = false;
+}
+
+let ui = { view: 'patients', patientId: null, search: '', filter: 'todos' };
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    storageOK = true;
+    return true;
+  } catch (e) {
+    console.error(e);
+    storageOK = false;
+    toast('No se pudo guardar en este navegador. Exportá una copia de seguridad.', 'error');
+    return false;
+  }
+}
+
+/* ---------- Helpers de pacientes ---------- */
+function getPatient(id) {
+  return state.patients.find(p => p.id === id) || null;
+}
+function fullName(p) {
+  return [p.nombre, p.apellido].filter(Boolean).join(' ') || 'Sin nombre';
+}
+function initials(p) {
+  const a = (p.nombre || '').trim().charAt(0);
+  const b = (p.apellido || '').trim().charAt(0);
+  if (a || b) return (a + b).toUpperCase();
+  return fullName(p).slice(0, 2).toUpperCase();
+}
+function avatarTone(id) {
+  const tones = ['', 'warm', 'sage', 'sky'];
+  let sum = 0;
+  for (let i = 0; i < id.length; i++) sum += id.charCodeAt(i);
+  return tones[sum % tones.length];
+}
+function sessionsAsc(p) {
+  return [...p.sessions].sort((a, b) => {
+    const fd = (a.fecha || '').localeCompare(b.fecha || '');
+    if (fd !== 0) return fd;
+    return (a.createdAt || '').localeCompare(b.createdAt || '');
+  });
+}
+function lastSession(p) {
+  const asc = sessionsAsc(p);
+  return asc.length ? asc[asc.length - 1] : null;
+}
+function supervisionsAsc(p) {
+  return [...p.supervisions].sort((a, b) => {
+    const fd = (a.fecha || '').localeCompare(b.fecha || '');
+    if (fd !== 0) return fd;
+    return (a.createdAt || '').localeCompare(b.createdAt || '');
+  });
+}
+function lastSupervision(p) {
+  const asc = supervisionsAsc(p);
+  return asc.length ? asc[asc.length - 1] : null;
+}
+function recentSessionsFor(p, days) {
+  const today = todayISO();
+  return p.sessions.filter(s => {
+    const d = daysBetween(s.fecha, today);
+    return d !== null && d >= 0 && d <= days;
+  });
+}
+function recentComplicationsFor(p, days) {
+  return recentSessionsFor(p, days).filter(s => s.complicacion && s.complicacion !== 'ninguna');
+}
+function isInactive(p) {
+  if (p.estado !== 'activo') return false;
+  const last = lastSession(p);
+  const ref = last ? last.fecha : p.fechaEntrevistaInicial;
+  const d = daysBetween(ref, todayISO());
+  return d !== null && d > state.settings.inactivityDays;
+}
+function snippet(text, max = 170) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max - 1).trimEnd() + '…';
+}
+
+/* ---------- Sugerencias de supervisión ---------- */
+function computeSuggestions(list = state.patients, settings = state.settings) {
+  const today = todayISO();
+  const supDays = settings.supervisionDays;
+  const sessThreshold = settings.sessionsThreshold;
+  const compDays = settings.complicationDays;
+  const out = [];
+
+  for (const p of list) {
+    if (p.estado === 'alta') continue;
+    const asc = sessionsAsc(p);
+    const lastSup = lastSupervision(p);
+    const lastSupDate = lastSup ? lastSup.fecha : null;
+    const daysSinceLastSup = lastSupDate ? daysBetween(lastSupDate, today) : null;
+    const daysSinceInitial = p.fechaEntrevistaInicial ? daysBetween(p.fechaEntrevistaInicial, today) : null;
+    const totalSessions = asc.length;
+    const sessionsSinceSup = lastSupDate ? asc.filter(s => (s.fecha || '') > lastSupDate).length : totalSessions;
+    const recent = recentSessionsFor(p, compDays).filter(s => !lastSupDate || (s.fecha || '') > lastSupDate);
+    const recentComps = recent.filter(s => s.complicacion && s.complicacion !== 'ninguna');
+    const recentFlags = recent.filter(s => s.paraSupervision);
+
+    if (p.estado === 'pausa' && recentComps.length === 0 && recentFlags.length === 0 && p.riesgo !== 'alto') continue;
+
+    const reasons = [];
+    let score = 0;
+
+    if (p.riesgo === 'alto') {
+      reasons.push({ text: 'Riesgo alto registrado en la ficha', tone: 'danger', icon: 'alert' });
+      score += 80;
+    }
+
+    const seen = new Set();
+    for (const s of recentComps) {
+      if (seen.has(s.complicacion)) continue;
+      seen.add(s.complicacion);
+      const label = COMPLICATIONS[s.complicacion] || s.complicacion;
+      const severe = SEVERE_COMPLICATIONS.includes(s.complicacion);
+      reasons.push({ text: `Complicación reciente: ${label}`, tone: severe ? 'danger' : 'warn', icon: 'alert' });
+      score += severe ? 58 : 36;
+    }
+    if (recentComps.length > 1) score += Math.min(14, (recentComps.length - 1) * 5);
+
+    if (recentFlags.length > 0) {
+      reasons.push({ text: `${recentFlags.length} ${recentFlags.length === 1 ? 'sesión marcada' : 'sesiones marcadas'} para supervisión`, tone: 'warn', icon: 'flag' });
+      score += 38 + Math.min(12, (recentFlags.length - 1) * 4);
+    }
+
+    const never = !lastSupDate;
+    if (never) {
+      if ((daysSinceInitial !== null && daysSinceInitial >= supDays) || totalSessions >= sessThreshold) {
+        const detail = totalSessions >= sessThreshold ? `${totalSessions} sesiones acumuladas` : `${daysSinceInitial} días desde la entrevista inicial`;
+        reasons.push({ text: `Sin supervisiones registradas · ${detail}`, tone: 'info', icon: 'clock' });
+        score += 34 + Math.min(22, Math.max(0, (daysSinceInitial || 0) - supDays) * 0.25);
+      }
+    } else if (daysSinceLastSup !== null && daysSinceLastSup >= supDays) {
+      reasons.push({ text: `Hace ${daysSinceLastSup} días desde la última supervisión`, tone: 'warn', icon: 'clock' });
+      score += 30 + Math.min(32, (daysSinceLastSup - supDays) * 0.4);
+    }
+
+    if (sessionsSinceSup >= sessThreshold) {
+      reasons.push({ text: `${sessionsSinceSup} sesiones desde la última supervisión`, tone: 'info', icon: 'calendar' });
+      score += 24 + Math.min(16, (sessionsSinceSup - sessThreshold) * 3);
+    }
+
+    if (reasons.length === 0) continue;
+
+    const compDesc = [...recentComps].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''))[0];
+    const flagDesc = [...recentFlags].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''))[0];
+    const relevant = compDesc || flagDesc || asc[asc.length - 1];
+    let context = null;
+    if (relevant) {
+      const idx = asc.indexOf(relevant) + 1;
+      const text = relevant.temas || relevant.evolucion || relevant.notas || relevant.tareas || 'Sin detalle registrado.';
+      const label = compDesc ? `Complicación · ${COMPLICATIONS[compDesc.complicacion] || compDesc.complicacion}` : (flagDesc ? 'Marcada para supervisión' : 'Última sesión');
+      context = { label, date: relevant.fecha, number: idx, text: snippet(text, 190) };
+    }
+
+    const priority = (reasons.some(r => r.tone === 'danger') || score >= 75) ? 'alta' : 'media';
+    out.push({
+      patient: p, score, priority, reasons, lastSup, lastSupDate, daysSinceLastSup,
+      daysSinceInitial, sessionsSinceSup, totalSessions, context
+    });
+  }
+
+  out.sort((a, b) => b.score - a.score || (b.daysSinceLastSup ?? 9999) - (a.daysSinceLastSup ?? 9999));
+  return out;
+}
+
+function suggestionFor(p) {
+  return computeSuggestions([p])[0] || null;
+}
+
+/* ---------- Sidebar ---------- */
+function backupStatus() {
+  const last = state.settings.lastBackup;
+  if (!last) return { ok: false, text: 'Sin copia guardada. Exportá una desde Ajustes.' };
+  return { ok: true, text: `Última copia: ${fmtDate(last)} (${relDays(last)}).` };
+}
+
+function renderSidebar(suggestions) {
+  const navKey = ui.view === 'patient' ? 'patients' : ui.view;
+  $$('.nav-item').forEach(a => a.classList.toggle('active', a.dataset.nav === navKey));
+  const badge = $('#nav-sup-count');
+  if (badge) {
+    if (suggestions.length > 0) {
+      badge.textContent = String(suggestions.length);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+  const b = backupStatus();
+  const prof = state.settings.professionalName ? `<div class="foot-card" style="margin-bottom:8px"><div class="fc-top">${icon('heart')} Profesional</div><div class="fc-text">${esc(state.settings.professionalName)}${state.settings.license ? `<br><span style="color:#9fbcb5;font-size:11px">Mat. ${esc(state.settings.license)}</span>` : ''}</div></div>` : '';
+  const foot = $('#sidebar-foot');
+  if (foot) {
+    foot.innerHTML = `
+      ${prof}
+      <div class="foot-card">
+        <div class="fc-top"><span class="dot ${b.ok ? 'ok' : ''}"></span> Respaldo</div>
+        <div class="fc-text">${esc(b.text)}</div>
+      </div>
+      <div class="foot-privacy">${icon('lock')}<span>Los datos se guardan solo en este dispositivo. No se envían a internet.</span></div>`;
+  }
+}
+
+/* ---------- Vista: Pacientes ---------- */
+function patientListHTML(suggestions) {
+  const suggMap = new Map(suggestions.map(s => [s.patient.id, s]));
+  const q = normalizeText(ui.search);
+  const total = state.patients.length;
+
+  if (total === 0) {
+    return `<div class="empty">
+      <div class="empty-ill">${icon('book')}</div>
+      <h3>Empezá por tu primer paciente</h3>
+      <p>Registrá los datos de la entrevista inicial y después cada sesión. Acá vas a ver la evolución, las supervisiones y las sugerencias para tu próxima supervisión.</p>
+      <div class="empty-actions">
+        <button class="btn primary" type="button" data-action="new-patient">${icon('user-plus')} Nuevo paciente</button>
+        <button class="btn" type="button" data-action="load-demo">${icon('sparkles')} Cargar ejemplo</button>
+      </div>
+      <p class="small" style="margin-top:14px">Los datos quedan guardados solo en este dispositivo. Hacé copias de seguridad desde Ajustes.</p>
+    </div>`;
+  }
+
+  let list = state.patients.filter(p => {
+    if (ui.filter !== 'todos' && p.estado !== ui.filter) return false;
+    if (!q) return true;
+    const hay = normalizeText([fullName(p), p.dni, p.motivoConsulta, p.diagnosticoPresuntivo, p.telefono].join(' '));
+    return hay.includes(q);
+  });
+
+  list.sort((a, b) => {
+    const da = (lastSession(a)?.fecha) || a.fechaEntrevistaInicial || a.createdAt || '';
+    const db = (lastSession(b)?.fecha) || b.fechaEntrevistaInicial || b.createdAt || '';
+    return db.localeCompare(da);
+  });
+
+  const grid = list.length === 0
+    ? `<div class="empty small-empty"><h3>Sin resultados</h3><p>No hay pacientes que coincidan con la búsqueda o el filtro seleccionado.</p></div>`
+    : `<div class="patient-grid">${list.map(p => {
+        const s = suggMap.get(p.id);
+        const ls = lastSession(p);
+        const compCount = recentComplicationsFor(p, state.settings.complicationDays).length;
+        const inactive = isInactive(p);
+        const badges = [];
+        if (s) badges.push(`<span class="badge accent">${icon('sparkles')} Supervisión sugerida</span>`);
+        if (p.riesgo === 'alto') badges.push(`<span class="badge danger">${icon('alert')} Riesgo alto</span>`);
+        else if (compCount > 0) badges.push(`<span class="badge warn">${icon('alert')} ${compCount} ${compCount === 1 ? 'complicación reciente' : 'complicaciones recientes'}</span>`);
+        if (inactive) badges.push(`<span class="badge info">${icon('clock')} Sin sesiones hace +${state.settings.inactivityDays} días</span>`);
+        if (p.demo) badges.push(`<span class="badge brand">Ejemplo</span>`);
+        const metaParts = [];
+        const age = ageFrom(p.fechaNacimiento);
+        if (age) metaParts.push(age);
+        if (p.dni) metaParts.push(`DNI ${p.dni}`);
+        if (p.fechaEntrevistaInicial) metaParts.push(`Inicio ${fmtDate(p.fechaEntrevistaInicial)}`);
+        const lastTxt = ls ? `Última sesión: ${fmtDate(ls.fecha)} · ${relDays(ls.fecha)}` : (p.fechaEntrevistaInicial ? `Sin sesiones aún · entrevista inicial ${fmtDate(p.fechaEntrevistaInicial)}` : 'Sin sesiones registradas');
+        return `<a class="patient-card" href="#paciente/${encodeURIComponent(p.id)}">
+          <div class="pc-top">
+            <div class="avatar ${avatarTone(p.id)}">${esc(initials(p))}</div>
+            <div class="pc-title">
+              <div class="pc-name">${esc(fullName(p))}</div>
+              <div class="pc-meta">${esc(metaParts.join(' · ') || 'Sin datos personales')}</div>
+            </div>
+            <span class="status-dot ${p.estado}">${PATIENT_STATES[p.estado]}</span>
+          </div>
+          <p class="pc-motivo">${esc(p.motivoConsulta || 'Sin motivo de consulta registrado.')}</p>
+          <div class="pc-badges">${badges.join('')}</div>
+          <div class="pc-foot">
+            <span>${icon('calendar')} ${esc(lastTxt)}</span>
+            <span>${icon('file')} ${p.sessions.length} ${p.sessions.length === 1 ? 'sesión' : 'sesiones'}</span>
+          </div>
+        </a>`;
+      }).join('')}</div>`;
+
+  return `<div class="list-meta"><span>${list.length} ${list.length === 1 ? 'paciente' : 'pacientes'}${q ? ` para “${esc(ui.search.trim())}”` : ''}</span><span>Ordenados por actividad reciente</span></div>${grid}`;
+}
+
+function updatePatientList() {
+  const wrap = $('#patient-list-wrap');
+  if (!wrap) return;
+  wrap.innerHTML = patientListHTML(computeSuggestions());
+}
+
+function renderPatientsView(suggestions) {
+  const active = state.patients.filter(p => p.estado === 'activo').length;
+  const now = new Date();
+  const monthLabel = `${MESES[now.getMonth()]} ${now.getFullYear()}`;
+  const sessionsMonth = state.patients.reduce((acc, p) => acc + p.sessions.filter(s => {
+    const d = parseISO(s.fecha);
+    return d && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  }).length, 0);
+  const inactiveCount = state.patients.filter(isInactive).length;
+  const demoCount = state.patients.filter(p => p.demo).length;
+  const names = suggestions.slice(0, 3).map(s => fullName(s.patient));
+  const extra = suggestions.length > 3 ? ` y ${suggestions.length - 3} más` : '';
+  const filterButtons = [['todos', 'Todos'], ['activo', 'Activos'], ['pausa', 'En pausa'], ['alta', 'Alta']]
+    .map(([key, label]) => `<button type="button" class="filter ${ui.filter === key ? 'active' : ''}" data-action="set-filter" data-filter="${key}">${label}</button>`).join('');
+
+  return `
+    ${demoCount > 0 ? `<div class="demo-banner"><span style="display:inline-flex;align-items:center;gap:7px">${icon('info')} Estás viendo <b>&nbsp;${demoCount} ${demoCount === 1 ? 'paciente' : 'pacientes'} de ejemplo</b>&nbsp; para probar la app.</span><button class="btn sm" type="button" data-action="remove-demo">Quitar ejemplos</button></div>` : ''}
+    ${!storageOK ? `<div class="demo-banner" style="background:#fbecea;border-color:#ecc9c6;color:#7c2d29"><span style="display:inline-flex;align-items:center;gap:7px">${icon('alert')} Este navegador está bloqueando el almacenamiento local. Podés usar la app, pero los cambios no se guardarán al cerrar. Exportá una copia antes de salir.</span></div>` : ''}
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Consultorio</div>
+        <h1 class="title">Pacientes</h1>
+        <p class="subtitle">Cada persona, su historia clínica y sus supervisiones en un mismo lugar. Lo que registrás hoy es material para pensar y supervisar.</p>
+      </div>
+      <button class="btn primary" type="button" data-action="new-patient">${icon('user-plus')} Nuevo paciente</button>
+    </div>
+
+    ${suggestions.length > 0 ? `<a class="suggestion-banner" href="#supervision">
+      <span class="sb-icon">${icon('sparkles')}</span>
+      <span><b>${suggestions.length} ${suggestions.length === 1 ? 'paciente para tu próxima supervisión' : 'pacientes para tu próxima supervisión'}</b><span>${esc(names.join(', '))}${esc(extra)}</span></span>
+      <span class="go">Ver sugerencias →</span>
+    </a>` : ''}
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-ico">${icon('users')}</div>
+        <div class="k">Pacientes activos</div>
+        <div class="v">${active}</div>
+        <div class="s">${state.patients.length ? `de ${state.patients.length} registrados` : 'Todavía no hay pacientes'}</div>
+      </div>
+      <div class="stat info">
+        <div class="stat-ico">${icon('calendar')}</div>
+        <div class="k">Sesiones este mes</div>
+        <div class="v">${sessionsMonth}</div>
+        <div class="s">${esc(monthLabel)}</div>
+      </div>
+      <a class="stat clickable accent" href="#supervision" style="text-decoration:none;color:inherit">
+        <div class="stat-ico">${icon('sparkles')}</div>
+        <div class="k">Para supervisar</div>
+        <div class="v">${suggestions.length}</div>
+        <div class="s">${suggestions.length ? 'Según tus criterios actuales' : 'Sin sugerencias por ahora'}</div>
+      </a>
+      <div class="stat ${inactiveCount ? 'warn' : ''}">
+        <div class="stat-ico">${icon('clock')}</div>
+        <div class="k">Sin sesiones</div>
+        <div class="v">${inactiveCount}</div>
+        <div class="s">Activos con +${state.settings.inactivityDays} días sin sesión</div>
+      </div>
+    </div>
+
+    <div class="list-toolbar">
+      <div class="search">
+        ${icon('search')}
+        <input id="patient-search" type="search" placeholder="Buscar por nombre, DNI o motivo…" value="${esc(ui.search)}" autocomplete="off" aria-label="Buscar pacientes">
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar pacientes">${filterButtons}</div>
+    </div>
+    <div id="patient-list-wrap">${patientListHTML(suggestions)}</div>`;
+}
+
+/* ---------- Vista: Paciente ---------- */
+function txtOr(value, fallback = 'Sin registrar.') {
+  return value ? nl2br(value) : `<span class="muted">${fallback}</span>`;
+}
+function dashOr(value) {
+  return value ? esc(value) : '<span class="muted">—</span>';
+}
+
+function supervisionStatusHTML(p, suggestion) {
+  if (suggestion) {
+    const reasons = suggestion.reasons.map(r => `<li>${esc(r.text)}</li>`).join('');
+    return `<div class="sup-status ${suggestion.priority === 'alta' ? 'high' : 'due'}">
+      <b class="st">${icon('sparkles')} Supervisión sugerida · Prioridad ${suggestion.priority === 'alta' ? 'alta' : 'media'}</b>
+      <ul>${reasons}</ul>
+    </div>`;
+  }
+  const lastSup = lastSupervision(p);
+  if (lastSup) {
+    return `<div class="sup-status ok">
+      <b class="st">${icon('check')} Al día</b>
+      Última supervisión: ${fmtDate(lastSup.fecha)} (${relDays(lastSup.fecha)}). Sin alertas según tus criterios actuales.
+    </div>`;
+  }
+  return `<div class="sup-status due">
+    <b class="st">${icon('clock')} Sin supervisiones registradas</b>
+    Cuando tengas una instancia de supervisión, registrala acá para llevar el seguimiento.
+  </div>`;
+}
+
+function renderPatientView(p, suggestions) {
+  const suggestion = suggestions.find(s => s.patient.id === p.id) || null;
+  const asc = sessionsAsc(p);
+  const desc = [...asc].reverse();
+  const total = asc.length;
+  const supsDesc = [...supervisionsAsc(p)].reverse();
+  const age = ageFrom(p.fechaNacimiento);
+  const meta = [
+    age,
+    p.dni ? `DNI ${p.dni}` : '',
+    p.fechaEntrevistaInicial ? `Entrevista inicial ${fmtDate(p.fechaEntrevistaInicial)}` : '',
+    p.frecuencia
+  ].filter(Boolean).join(' · ');
+
+  const heroBadges = [];
+  if (p.demo) heroBadges.push(`<span class="hero-badge">Ejemplo</span>`);
+  if (suggestion) heroBadges.push(`<span class="hero-badge warn">${icon('sparkles')} Supervisión sugerida</span>`);
+  if (p.riesgo === 'alto') heroBadges.push(`<span class="hero-badge danger">${icon('alert')} Riesgo alto</span>`);
+  else if (p.riesgo === 'medio') heroBadges.push(`<span class="hero-badge">Riesgo / complejidad medio</span>`);
+
+  const timelineHTML = total === 0
+    ? `<div class="session-empty">
+        <div class="empty-ill">${icon('message')}</div>
+        <h3>Todavía no hay sesiones</h3>
+        <p>Registrá la primera sesión con fecha, temas trabajados, evolución y notas. Todo queda ordenado cronológicamente.</p>
+        <button class="btn primary" type="button" data-action="new-session" data-id="${esc(p.id)}">${icon('plus')} Registrar primera sesión</button>
+      </div>`
+    : `<div class="timeline">${desc.map((s, i) => {
+        const num = total - i;
+        const isFlagged = s.paraSupervision || (s.complicacion && s.complicacion !== 'ninguna');
+        const nonAttended = s.asistencia !== 'Asistió';
+        const severe = SEVERE_COMPLICATIONS.includes(s.complicacion);
+        const cls = `session ${isFlagged ? 'flagged' : ''} ${nonAttended ? 'nonattended' : ''}`;
+        const fields = [];
+        if (s.temas) fields.push(`<div class="sf"><h5>Temas trabajados</h5><p>${nl2br(s.temas)}</p></div>`);
+        if (s.evolucion) fields.push(`<div class="sf evo"><h5>Evolución</h5><p>${nl2br(s.evolucion)}</p></div>`);
+        if (s.notas) fields.push(`<div class="sf"><h5>Notas y observaciones</h5><p>${nl2br(s.notas)}</p></div>`);
+        if (s.tareas) fields.push(`<div class="sf"><h5>Tareas / acuerdos</h5><p>${nl2br(s.tareas)}</p></div>`);
+        const alertParts = [];
+        if (s.complicacion && s.complicacion !== 'ninguna') alertParts.push(`<b>Complicación:</b> ${esc(COMPLICATIONS[s.complicacion] || s.complicacion)}`);
+        if (s.paraSupervision) alertParts.push(`<b>Para supervisión:</b> marcada para llevar a tu próxima supervisión.`);
+        if (alertParts.length) fields.push(`<div class="sf alert ${severe ? 'danger' : ''}">${alertParts.join('<br>')}</div>`);
+        if (fields.length === 0) fields.push(`<div class="sf"><p class="muted">Sin contenido registrado en esta sesión.</p></div>`);
+        return `<article class="${cls}">
+          <div class="session-card">
+            <div class="session-top">
+              <div>
+                <div class="session-title"><b>Sesión ${num}</b><span>${fmtDate(s.fecha)} · ${relDays(s.fecha)}</span></div>
+                <div class="badges" style="margin-top:7px">
+                  <span class="badge ${s.asistencia === 'Asistió' ? 'ok' : 'warn'}">${esc(s.asistencia)}</span>
+                  <span class="badge info">${esc(s.modalidad)}</span>
+                  ${s.complicacion && s.complicacion !== 'ninguna' ? `<span class="badge ${severe ? 'danger' : 'warn'}">${icon('alert')} ${esc(COMPLICATIONS[s.complicacion] || s.complicacion)}</span>` : ''}
+                  ${s.paraSupervision ? `<span class="badge accent">${icon('flag')} Para supervisión</span>` : ''}
+                </div>
+              </div>
+              <div class="session-actions">
+                <button class="link-btn" type="button" data-action="edit-session" data-id="${esc(p.id)}" data-session-id="${esc(s.id)}">${icon('edit')} Editar</button>
+                <button class="link-btn danger" type="button" data-action="delete-session" data-id="${esc(p.id)}" data-session-id="${esc(s.id)}">${icon('trash')} Eliminar</button>
+              </div>
+            </div>
+            <div class="session-fields">${fields.join('')}</div>
+          </div>
+        </article>`;
+      }).join('')}</div>`;
+
+  const supEntries = supsDesc.map(s => `<div class="sup-entry">
+      <div class="sup-entry-head">
+        <div><b>${esc(s.supervisor || 'Supervisión')}</b> <span class="sup-date">· ${fmtDate(s.fecha)}</span></div>
+        <div class="sup-entry-actions">
+          <button class="link-btn" type="button" data-action="edit-supervision" data-id="${esc(p.id)}" data-sup-id="${esc(s.id)}" title="Editar supervisión">${icon('edit')}</button>
+          <button class="link-btn danger" type="button" data-action="delete-supervision" data-id="${esc(p.id)}" data-sup-id="${esc(s.id)}" title="Eliminar supervisión">${icon('trash')}</button>
+        </div>
+      </div>
+      ${s.temas ? `<p><b>Temas:</b> ${nl2br(s.temas)}</p>` : ''}
+      ${s.acuerdos ? `<p><b>Acuerdos:</b> ${nl2br(s.acuerdos)}</p>` : ''}
+    </div>`).join('');
+
+  const emergencia = [p.emergenciaNombre, p.emergenciaVinculo ? `(${p.emergenciaVinculo})` : '', p.emergenciaTelefono].filter(Boolean).join(' · ');
+
+  return `
+    <a class="back-link" href="#pacientes">${icon('arrow-left')} Volver a pacientes</a>
+    <section class="patient-hero">
+      <div class="avatar lg ${avatarTone(p.id)}">${esc(initials(p))}</div>
+      <div class="ph-main">
+        <div class="ph-kicker">Historia clínica · ${PATIENT_STATES[p.estado]}</div>
+        <h1 class="ph-name">${esc(fullName(p))}</h1>
+        <div class="ph-meta">${esc(meta || 'Sin datos personales registrados')}</div>
+        <p class="ph-motivo"><b>Motivo de consulta:</b> ${p.motivoConsulta ? nl2br(p.motivoConsulta) : 'Sin registrar.'}</p>
+        ${heroBadges.length ? `<div class="ph-badges">${heroBadges.join('')}</div>` : ''}
+      </div>
+      <div class="head-actions">
+        <button class="btn" type="button" data-action="print-patient" data-id="${esc(p.id)}">${icon('printer')} Imprimir</button>
+        <button class="btn" type="button" data-action="edit-patient" data-id="${esc(p.id)}">${icon('edit')} Editar ficha</button>
+        <button class="btn primary" type="button" data-action="new-session" data-id="${esc(p.id)}">${icon('plus')} Nueva sesión</button>
+      </div>
+    </section>
+
+    <div class="patient-layout">
+      <aside style="display:flex;flex-direction:column">
+        <section class="panel">
+          <div class="panel-title"><span>Ficha clínica</span>${icon('clipboard')}</div>
+          <dl class="kv">
+            <dt>Entrevista inicial</dt><dd>${p.fechaEntrevistaInicial ? `${fmtDate(p.fechaEntrevistaInicial)} <span class="muted">(${relDays(p.fechaEntrevistaInicial)})</span>` : '<span class="muted">Sin registrar</span>'}</dd>
+            <dt>Modalidad</dt><dd>${esc(p.modalidad)}</dd>
+            <dt>Frecuencia</dt><dd>${esc(p.frecuencia || 'Sin registrar')}</dd>
+            <dt>Estado</dt><dd>${PATIENT_STATES[p.estado]}</dd>
+            <dt>Riesgo / complejidad</dt><dd>${RISK_LEVELS[p.riesgo]}</dd>
+            <dt>Diagnóstico presuntivo</dt><dd>${p.diagnosticoPresuntivo ? nl2br(p.diagnosticoPresuntivo) : '<span class="muted">Sin registrar</span>'}</dd>
+          </dl>
+          <div class="field-block"><h4>Objetivos</h4><p>${txtOr(p.objetivos)}</p></div>
+          <div class="field-block"><h4>Antecedentes</h4><p>${txtOr(p.antecedentes)}</p></div>
+        </section>
+
+        <section class="panel" style="order:3">
+          <div class="panel-title"><span>Datos personales</span>${icon('users')}</div>
+          <dl class="kv">
+            <dt>DNI</dt><dd>${dashOr(p.dni)}</dd>
+            <dt>Nacimiento</dt><dd>${p.fechaNacimiento ? `${fmtDate(p.fechaNacimiento)}${age ? ` · ${esc(age)}` : ''}` : '<span class="muted">—</span>'}</dd>
+            <dt>Género</dt><dd>${dashOr(p.genero)}</dd>
+            <dt>Teléfono</dt><dd>${dashOr(p.telefono)}</dd>
+            <dt>Email</dt><dd>${dashOr(p.email)}</dd>
+            <dt>Dirección</dt><dd>${dashOr(p.direccion)}</dd>
+            <dt>Ocupación</dt><dd>${dashOr(p.ocupacion)}</dd>
+            <dt>Estudios</dt><dd>${dashOr(p.estudios)}</dd>
+            <dt>Obra social</dt><dd>${dashOr(p.obraSocial)}</dd>
+          </dl>
+          <dl class="kv">
+            <dt>Emergencia</dt><dd>${emergencia ? esc(emergencia) : '<span class="muted">Sin registrar</span>'}</dd>
+          </dl>
+        </section>
+
+        <section class="panel" style="order:2">
+          <div class="panel-title"><span>Supervisión</span>${icon('sparkles')}</div>
+          ${supervisionStatusHTML(p, suggestion)}
+          <button class="btn full" type="button" data-action="add-supervision" data-id="${esc(p.id)}">${icon('plus')} Registrar supervisión</button>
+          <div style="margin-top:15px">
+            ${supsDesc.length ? `<div class="panel-title" style="margin-bottom:8px;font-size:10px"><span>Historial de supervisiones · ${supsDesc.length}</span></div>${supEntries}` : `<p class="muted-note">Todavía no registraste supervisiones de este paciente.</p>`}
+          </div>
+        </section>
+      </aside>
+
+      <section class="clinical">
+        <div class="clinical-head">
+          <div>
+            <h2>Historia clínica</h2>
+            <p>${total} ${total === 1 ? 'sesión registrada' : 'sesiones registradas'} · de la más reciente a la más antigua</p>
+          </div>
+          <button class="btn primary" type="button" data-action="new-session" data-id="${esc(p.id)}">${icon('plus')} Nueva sesión</button>
+        </div>
+        ${timelineHTML}
+      </section>
+    </div>`;
+}
+
+/* ---------- Impresión ---------- */
+function buildPrintHTML(p) {
+  const asc = sessionsAsc(p);
+  const sups = supervisionsAsc(p);
+  const age = ageFrom(p.fechaNacimiento);
+  const prof = [state.settings.professionalName, state.settings.license ? `Mat. ${state.settings.license}` : ''].filter(Boolean).join(' · ');
+  const meta = [
+    p.fechaNacimiento ? `${age}` : '',
+    p.dni ? `DNI ${p.dni}` : '',
+    p.fechaNacimiento ? `Nac. ${fmtDate(p.fechaNacimiento)}` : '',
+    PATIENT_STATES[p.estado],
+    `Inicio ${fmtDate(p.fechaEntrevistaInicial)}`
+  ].filter(Boolean).join(' · ');
+  const emergencia = [p.emergenciaNombre, p.emergenciaVinculo ? `(${p.emergenciaVinculo})` : '', p.emergenciaTelefono].filter(Boolean).join(' · ');
+
+  const fieldBox = (label, value) => value ? `<div class="p-box"><div class="p-label">${esc(label)}</div><p>${nl2br(value)}</p></div>` : '';
+
+  const sessionsHTML = asc.length ? asc.map((s, i) => {
+    const flags = [];
+    if (s.complicacion && s.complicacion !== 'ninguna') flags.push(`Complicación: ${COMPLICATIONS[s.complicacion] || s.complicacion}`);
+    if (s.paraSupervision) flags.push('Marcada para supervisión');
+    return `<div class="p-session">
+      <div class="p-session-head">
+        <b>Sesión ${i + 1}</b>
+        <span>${fmtDate(s.fecha)} · ${esc(s.asistencia)} · ${esc(s.modalidad)}</span>
+      </div>
+      ${s.temas ? `<div class="p-field"><h5>Temas trabajados</h5><p>${nl2br(s.temas)}</p></div>` : ''}
+      ${s.evolucion ? `<div class="p-field"><h5>Evolución</h5><p>${nl2br(s.evolucion)}</p></div>` : ''}
+      ${s.notas ? `<div class="p-field"><h5>Notas y observaciones</h5><p>${nl2br(s.notas)}</p></div>` : ''}
+      ${s.tareas ? `<div class="p-field"><h5>Tareas / acuerdos</h5><p>${nl2br(s.tareas)}</p></div>` : ''}
+      ${flags.length ? `<div class="p-flag">${esc(flags.join(' · '))}</div>` : ''}
+    </div>`;
+  }).join('') : '<p class="p-empty">Sin sesiones registradas.</p>';
+
+  const supsHTML = sups.length ? sups.map(s => `<div class="p-session">
+      <div class="p-session-head"><b>${esc(s.supervisor || 'Supervisión')}</b><span>${fmtDate(s.fecha)}</span></div>
+      ${s.temas ? `<div class="p-field"><h5>Temas</h5><p>${nl2br(s.temas)}</p></div>` : ''}
+      ${s.acuerdos ? `<div class="p-field"><h5>Acuerdos</h5><p>${nl2br(s.acuerdos)}</p></div>` : ''}
+    </div>`).join('') : '<p class="p-empty">Sin supervisiones registradas.</p>';
+
+  return `
+    <div class="p-top">
+      <div>
+        <div class="p-brand">Historia clínica</div>
+        <div class="p-prof">${prof ? esc(prof) : 'Documento de uso clínico'}</div>
+      </div>
+      <div class="p-printed">Impreso el ${fmtDate(todayISO(), 'long')}<br>Documento confidencial</div>
+    </div>
+    <h1 class="p-name">${esc(fullName(p))}</h1>
+    <div class="p-meta">${esc(meta)}</div>
+
+    <div class="p-section">
+      <div class="p-section-title">Datos del paciente y motivo de consulta</div>
+      <div class="p-grid">
+        <dl class="p-kv">
+          <dt>DNI</dt><dd>${esc(p.dni || '—')}</dd>
+          <dt>Nacimiento</dt><dd>${p.fechaNacimiento ? `${fmtDate(p.fechaNacimiento)}${age ? ` (${esc(age)})` : ''}` : '—'}</dd>
+          <dt>Género</dt><dd>${esc(p.genero || '—')}</dd>
+          <dt>Teléfono</dt><dd>${esc(p.telefono || '—')}</dd>
+          <dt>Email</dt><dd>${esc(p.email || '—')}</dd>
+          <dt>Dirección</dt><dd>${esc(p.direccion || '—')}</dd>
+        </dl>
+        <dl class="p-kv">
+          <dt>Ocupación</dt><dd>${esc(p.ocupacion || '—')}</dd>
+          <dt>Estudios</dt><dd>${esc(p.estudios || '—')}</dd>
+          <dt>Obra social</dt><dd>${esc(p.obraSocial || '—')}</dd>
+          <dt>Emergencia</dt><dd>${esc(emergencia || '—')}</dd>
+          <dt>Entrevista inicial</dt><dd>${fmtDate(p.fechaEntrevistaInicial)}</dd>
+          <dt>Encuadre</dt><dd>${esc(p.modalidad)} · ${esc(p.frecuencia)} · ${PATIENT_STATES[p.estado]} · Riesgo ${RISK_LEVELS[p.riesgo]}</dd>
+        </dl>
+      </div>
+      ${fieldBox('Motivo de consulta', p.motivoConsulta)}
+      ${fieldBox('Diagnóstico presuntivo', p.diagnosticoPresuntivo)}
+      ${fieldBox('Objetivos', p.objetivos)}
+      ${fieldBox('Antecedentes', p.antecedentes)}
+    </div>
+
+    <div class="p-section">
+      <div class="p-section-title">Historia clínica · ${asc.length} ${asc.length === 1 ? 'sesión' : 'sesiones'}</div>
+      ${sessionsHTML}
+    </div>
+
+    <div class="p-section">
+      <div class="p-section-title">Supervisiones · ${sups.length}</div>
+      ${supsHTML}
+    </div>
+
+    <div class="p-footer">Documento confidencial de uso clínico · ${esc(fullName(p))} · ${fmtDate(todayISO())}</div>`;
+}
+
+function printPatient(id) {
+  const p = getPatient(id);
+  if (!p) return;
+  $('#print-area').innerHTML = buildPrintHTML(p);
+  document.body.classList.add('printing');
+  setTimeout(() => { window.print(); }, 60);
+}
+
+/* ---------- Toasts y modales ---------- */
+function toast(message, type = 'ok') {
+  const wrap = $('#toast-wrap');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type === 'error' ? ' error' : '');
+  t.innerHTML = `${icon(type === 'error' ? 'alert' : 'check')}<span>${esc(message)}</span>`;
+  wrap.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(6px)';
+    t.style.transition = 'all .2s';
+    setTimeout(() => t.remove(), 230);
+  }, 3200);
+}
+
+function openModal(html) {
+  const dlg = $('#modal');
+  dlg.innerHTML = html;
+  if (dlg.open) dlg.close();
+  dlg.showModal();
+}
+function closeModal() {
+  const dlg = $('#modal');
+  if (dlg.open) dlg.close();
+}
+let confirmState = null;
+function askConfirm({ title, message, confirmLabel = 'Confirmar', tone = 'danger', iconName = 'alert' }) {
+  return new Promise(resolve => {
+    const dlg = $('#confirm');
+    dlg.innerHTML = `<div class="modal-wrap"><div class="modal-card sm"><div class="confirm-card">
+      <div class="confirm-icon" ${tone === 'primary' ? 'style="background:var(--brand-soft);color:var(--brand)"' : ''}>${icon(iconName)}</div>
+      <h3>${esc(title)}</h3>
+      <p>${esc(message)}</p>
+      <div class="confirm-actions">
+        <button class="btn" type="button" data-confirm-cancel>Cancelar</button>
+        <button class="btn ${tone === 'danger' ? 'danger' : 'primary'}" type="button" data-confirm-ok>${esc(confirmLabel)}</button>
+      </div>
+    </div></div></div>`;
+    let done = false;
+    const finish = value => {
+      if (done) return;
+      done = true;
+      confirmState = null;
+      if (dlg.open) dlg.close();
+      resolve(value);
+    };
+    confirmState = { finish };
+    dlg.querySelector('[data-confirm-ok]').addEventListener('click', () => finish(true));
+    dlg.querySelector('[data-confirm-cancel]').addEventListener('click', () => finish(false));
+    dlg.addEventListener('close', () => finish(false), { once: true });
+    if (!dlg.open) dlg.showModal();
+  });
+}
+
+function showFormError(form, message) {
+  const box = form.querySelector('.form-error');
+  if (!box) { toast(message, 'error'); return; }
+  box.textContent = message;
+  box.classList.add('show');
+  box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function optionsHTML(list, selected) {
+  let values = [...list];
+  if (selected && !values.includes(selected)) values = [selected, ...values];
+  return values.map(v => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(v)}</option>`).join('');
+}
+function optionsPairHTML(obj, selected) {
+  return Object.entries(obj).map(([v, t]) => `<option value="${esc(v)}" ${v === selected ? 'selected' : ''}>${esc(t)}</option>`).join('');
+}
+
+/* ---------- Formulario: paciente ---------- */
+function patientFormHTML(p, isEdit) {
+  const title = isEdit ? 'Editar ficha' : 'Nuevo paciente';
+  const subtitle = isEdit ? fullName(p) : 'Cargá los datos de la entrevista inicial. Después vas a poder completar el resto.';
+  const generos = { '': 'Sin especificar', 'Femenino': 'Femenino', 'Masculino': 'Masculino', 'No binario': 'No binario', 'Prefiere no decir': 'Prefiere no decir', 'Otro': 'Otro' };
+  return `<div class="modal-wrap"><div class="modal-card">
+    <div class="modal-head">
+      <div><h3>${title}</h3><p>${esc(subtitle)}</p></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
+    </div>
+    <form id="patient-form" novalidate>
+      <div class="modal-body">
+        <div class="form-error" role="alert"></div>
+
+        <fieldset class="form-section">
+          <legend>Identificación</legend>
+          <div class="form-grid">
+            <div class="field"><label for="pf-nombre">Nombre</label><input id="pf-nombre" class="input" name="nombre" value="${esc(p.nombre)}" placeholder="Nombre" autocomplete="off"></div>
+            <div class="field"><label for="pf-apellido">Apellido</label><input id="pf-apellido" class="input" name="apellido" value="${esc(p.apellido)}" placeholder="Apellido" autocomplete="off"></div>
+            <div class="field"><label for="pf-dni">DNI</label><input id="pf-dni" class="input" name="dni" value="${esc(p.dni)}" placeholder="Sin puntos ni espacios, o como lo uses habitualmente" autocomplete="off"></div>
+            <div class="field"><label for="pf-nac">Fecha de nacimiento</label><input id="pf-nac" type="date" class="input" name="fechaNacimiento" value="${esc(p.fechaNacimiento)}"></div>
+            <div class="field"><label for="pf-genero">Género</label><select id="pf-genero" class="input" name="genero">${optionsPairHTML(generos, p.genero)}</select></div>
+            <div class="field"><label for="pf-estado">Estado</label><select id="pf-estado" class="input" name="estado">${optionsPairHTML(PATIENT_STATES, p.estado)}</select></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Entrevista inicial y clínica</legend>
+          <div class="form-grid">
+            <div class="field"><label for="pf-fecha">Fecha de la entrevista inicial *</label><input id="pf-fecha" type="date" class="input" name="fechaEntrevistaInicial" value="${esc(p.fechaEntrevistaInicial || todayISO())}"></div>
+            <div class="field"><label for="pf-modalidad">Modalidad</label><select id="pf-modalidad" class="input" name="modalidad">${optionsHTML(MODALITIES, p.modalidad)}</select></div>
+            <div class="field"><label for="pf-frecuencia">Frecuencia</label><input id="pf-frecuencia" class="input" name="frecuencia" list="pf-frec-list" value="${esc(p.frecuencia || 'Semanal')}" placeholder="Semanal"><datalist id="pf-frec-list"><option value="Semanal"><option value="Quincenal"><option value="Mensual"><option value="A confirmar"><option value="A demanda"></datalist></div>
+            <div class="field"><label for="pf-riesgo">Riesgo / complejidad</label><select id="pf-riesgo" class="input" name="riesgo">${optionsPairHTML(RISK_LEVELS, p.riesgo)}</select><div class="hint">Riesgo alto o medio ayuda a priorizar la supervisión.</div></div>
+            <div class="field full"><label for="pf-motivo">Motivo de consulta *</label><textarea id="pf-motivo" class="input" name="motivoConsulta" rows="3" placeholder="Qué trae la persona, con sus palabras o en una síntesis...">${esc(p.motivoConsulta)}</textarea></div>
+            <div class="field full"><label for="pf-diag">Diagnóstico presuntivo <span class="opt">(opcional)</span></label><textarea id="pf-diag" class="input" name="diagnosticoPresuntivo" rows="2" placeholder="Hipótesis o impresión diagnóstica...">${esc(p.diagnosticoPresuntivo)}</textarea></div>
+            <div class="field full"><label for="pf-objetivos">Objetivos <span class="opt">(opcional)</span></label><textarea id="pf-objetivos" class="input" name="objetivos" rows="2" placeholder="Objetivos del tratamiento...">${esc(p.objetivos)}</textarea></div>
+            <div class="field full"><label for="pf-antecedentes">Antecedentes <span class="opt">(opcional)</span></label><textarea id="pf-antecedentes" class="input" name="antecedentes" rows="3" placeholder="Tratamientos previos, historia relevante, contexto...">${esc(p.antecedentes)}</textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Datos personales y contacto</legend>
+          <div class="form-grid">
+            <div class="field"><label for="pf-tel">Teléfono</label><input id="pf-tel" class="input" name="telefono" value="${esc(p.telefono)}" placeholder="Teléfono o WhatsApp" autocomplete="off"></div>
+            <div class="field"><label for="pf-email">Email</label><input id="pf-email" type="email" class="input" name="email" value="${esc(p.email)}" placeholder="nombre@correo.com" autocomplete="off"></div>
+            <div class="field full"><label for="pf-dir">Dirección</label><input id="pf-dir" class="input" name="direccion" value="${esc(p.direccion)}" placeholder="Calle, número, localidad" autocomplete="off"></div>
+            <div class="field"><label for="pf-ocup">Ocupación</label><input id="pf-ocup" class="input" name="ocupacion" value="${esc(p.ocupacion)}" placeholder="Trabajo o rol actual" autocomplete="off"></div>
+            <div class="field"><label for="pf-estudios">Estudios</label><input id="pf-estudios" class="input" name="estudios" value="${esc(p.estudios)}" placeholder="Nivel alcanzado o en curso" autocomplete="off"></div>
+            <div class="field full"><label for="pf-obra">Obra social / cobertura</label><input id="pf-obra" class="input" name="obraSocial" value="${esc(p.obraSocial)}" placeholder="Opcional" autocomplete="off"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Contacto de emergencia</legend>
+          <div class="form-grid three">
+            <div class="field"><label for="pf-em-nombre">Nombre</label><input id="pf-em-nombre" class="input" name="emergenciaNombre" value="${esc(p.emergenciaNombre)}" placeholder="Nombre y apellido" autocomplete="off"></div>
+            <div class="field"><label for="pf-em-vinculo">Vínculo</label><input id="pf-em-vinculo" class="input" name="emergenciaVinculo" value="${esc(p.emergenciaVinculo)}" placeholder="Familiar, amistad..." autocomplete="off"></div>
+            <div class="field"><label for="pf-em-tel">Teléfono</label><input id="pf-em-tel" class="input" name="emergenciaTelefono" value="${esc(p.emergenciaTelefono)}" placeholder="Teléfono" autocomplete="off"></div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="modal-foot">
+        <div class="foot-left">${isEdit ? `<button type="button" class="btn danger" data-action="delete-patient" data-id="${esc(p.id)}">${icon('trash')} Eliminar</button>` : ''}</div>
+        <div class="foot-right">
+          <button type="button" class="btn" data-action="close-modal">Cancelar</button>
+          <button type="submit" class="btn primary">${icon('check')} ${isEdit ? 'Guardar cambios' : 'Crear paciente'}</button>
+        </div>
+      </div>
+    </form>
+  </div></div>`;
+}
+
+function openPatientForm(id) {
+  const existing = id ? getPatient(id) : null;
+  const p = existing || normalizePatient({});
+  openModal(patientFormHTML(p, !!existing));
+  const form = $('#patient-form');
+  const first = form.querySelector('#pf-nombre');
+  setTimeout(() => { if (first) first.focus(); }, 60);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    Object.keys(data).forEach(k => { data[k] = str(data[k]); });
+    if (!data.nombre && !data.apellido) { showFormError(form, 'Ingresá al menos el nombre o el apellido.'); return; }
+    if (!parseISO(data.fechaEntrevistaInicial)) { showFormError(form, 'Indicá la fecha de la entrevista inicial.'); return; }
+    if (!data.motivoConsulta) { showFormError(form, 'Escribí el motivo de consulta.'); return; }
+    if (data.fechaNacimiento && data.fechaNacimiento > todayISO()) { showFormError(form, 'La fecha de nacimiento no puede ser futura.'); return; }
+
+    const now = new Date().toISOString();
+    if (existing) {
+      const target = getPatient(existing.id);
+      if (!target) { closeModal(); return; }
+      Object.assign(target, data, { updatedAt: now });
+      saveState();
+      closeModal();
+      render();
+      toast('Ficha actualizada');
+    } else {
+      const np = normalizePatient({
+        ...data, id: uid('pac'), createdAt: now, updatedAt: now,
+        sessions: [], supervisions: [], demo: false
+      });
+      state.patients.push(np);
+      saveState();
+      closeModal();
+      toast('Paciente creado');
+      ui.filter = 'todos'; ui.search = '';
+      const newHash = '#paciente/' + encodeURIComponent(np.id);
+      if (location.hash === newHash) { ui.view = 'patient'; ui.patientId = np.id; render(); window.scrollTo(0, 0); }
+      else location.hash = newHash;
+    }
+  });
+}
+
+/* ---------- Formulario: sesión ---------- */
+function sessionFormHTML(p, s, isEdit) {
+  const today = todayISO();
+  const title = isEdit ? 'Editar sesión' : 'Nueva sesión';
+  const sub = isEdit ? `${fullName(p)} · los cambios se guardan en su historia clínica` : `${fullName(p)} · se guardará en su historia clínica`;
+  const compOpts = Object.entries(COMPLICATIONS).map(([v, t]) => `<option value="${esc(v)}" ${s.complicacion === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
+  return `<div class="modal-wrap"><div class="modal-card">
+    <div class="modal-head">
+      <div><h3>${title}</h3><p>${esc(sub)}</p></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
+    </div>
+    <form id="session-form" novalidate>
+      <div class="modal-body">
+        <div class="form-error" role="alert"></div>
+        <div class="form-grid three">
+          <div class="field"><label for="sf-fecha">Fecha *</label><input id="sf-fecha" type="date" class="input" name="fecha" value="${esc(s.fecha)}" max="${today}"></div>
+          <div class="field"><label for="sf-asistencia">Asistencia</label><select id="sf-asistencia" class="input" name="asistencia">${optionsHTML(ATTENDANCE, s.asistencia)}</select></div>
+          <div class="field"><label for="sf-modalidad">Modalidad</label><select id="sf-modalidad" class="input" name="modalidad">${optionsHTML(MODALITIES, s.modalidad)}</select></div>
+        </div>
+        <div class="field" style="margin-top:13px"><label for="sf-temas">Temas trabajados</label><textarea id="sf-temas" class="input" name="temas" rows="2" placeholder="Qué apareció, qué se trabajó, qué eje tomó la sesión...">${esc(s.temas)}</textarea></div>
+        <div class="field" style="margin-top:12px"><label for="sf-evolucion">Evolución</label><textarea id="sf-evolucion" class="input" name="evolucion" rows="4" placeholder="Cambios, respuestas a las intervenciones, estado general, movimiento en relación a los objetivos...">${esc(s.evolucion)}</textarea></div>
+        <div class="field" style="margin-top:12px"><label for="sf-notas">Notas y observaciones</label><textarea id="sf-notas" class="input" name="notas" rows="3" placeholder="Observaciones, hipótesis, cosas a retomar, dudas para supervisión...">${esc(s.notas)}</textarea></div>
+        <div class="field" style="margin-top:12px"><label for="sf-tareas">Tareas / acuerdos</label><textarea id="sf-tareas" class="input" name="tareas" rows="2" placeholder="Tareas, acuerdos o indicaciones para la próxima...">${esc(s.tareas)}</textarea></div>
+        <div class="form-grid" style="margin-top:13px">
+          <div class="field">
+            <label for="sf-complicacion">Complicación / alerta</label>
+            <select id="sf-complicacion" class="input" name="complicacion">${compOpts}</select>
+            <div class="hint">Si registrás una complicación, la app la tendrá en cuenta para sugerir supervisión.</div>
+          </div>
+          <div class="field">
+            <label>Supervisión</label>
+            <label class="checkbox"><input type="checkbox" name="paraSupervision" ${s.paraSupervision ? 'checked' : ''}><span><b>Marcar para llevar a supervisión</b><span>Aparecerá como material prioritario en la sección Supervisión.</span></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="foot-left"></div>
+        <div class="foot-right">
+          <button type="button" class="btn" data-action="close-modal">Cancelar</button>
+          <button type="submit" class="btn primary">${icon('check')} ${isEdit ? 'Guardar cambios' : 'Guardar sesión'}</button>
+        </div>
+      </div>
+    </form>
+  </div></div>`;
+}
+
+function openSessionForm(patientId, sessionId) {
+  const p = getPatient(patientId);
+  if (!p) return;
+  const existing = sessionId ? p.sessions.find(s => s.id === sessionId) : null;
+  const base = existing || {
+    fecha: todayISO(), asistencia: 'Asistió', modalidad: p.modalidad || 'Presencial',
+    temas: '', evolucion: '', notas: '', tareas: '', complicacion: 'ninguna', paraSupervision: false
+  };
+  openModal(sessionFormHTML(p, base, !!existing));
+  const form = $('#session-form');
+  const first = form.querySelector('#sf-temas');
+  setTimeout(() => { if (first) first.focus(); }, 60);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const data = {
+      fecha: str(fd.get('fecha')),
+      asistencia: str(fd.get('asistencia')),
+      modalidad: str(fd.get('modalidad')),
+      temas: str(fd.get('temas')),
+      evolucion: str(fd.get('evolucion')),
+      notas: str(fd.get('notas')),
+      tareas: str(fd.get('tareas')),
+      complicacion: str(fd.get('complicacion')) || 'ninguna',
+      paraSupervision: form.elements.paraSupervision ? !!form.elements.paraSupervision.checked : false
+    };
+    if (!parseISO(data.fecha)) { showFormError(form, 'Indicá la fecha de la sesión.'); return; }
+    if (data.fecha > todayISO()) { showFormError(form, 'La fecha de la sesión no puede ser futura.'); return; }
+    if (!data.temas && !data.evolucion && !data.notas && !data.tareas) { showFormError(form, 'Escribí al menos un tema, evolución, nota o tarea para guardar la sesión.'); return; }
+
+    const now = new Date().toISOString();
+    if (existing) {
+      const target = p.sessions.find(s => s.id === existing.id);
+      if (!target) { closeModal(); return; }
+      Object.assign(target, data, { updatedAt: now });
+      p.updatedAt = now;
+      saveState();
+      closeModal();
+      render();
+      toast('Sesión actualizada');
+    } else {
+      const ns = normalizeSession({ ...data, id: uid('ses'), createdAt: now, updatedAt: now });
+      p.sessions.push(ns);
+      p.updatedAt = now;
+      saveState();
+      closeModal();
+      render();
+      toast('Sesión registrada en la historia clínica');
+    }
+  });
+}
+
+/* ---------- Formulario: supervisión ---------- */
+function supervisionFormHTML(p, s, isEdit) {
+  const title = isEdit ? 'Editar supervisión' : 'Registrar supervisión';
+  return `<div class="modal-wrap"><div class="modal-card">
+    <div class="modal-head">
+      <div><h3>${title}</h3><p>${esc(fullName(p))} · fecha, temas y acuerdos de la instancia</p></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
+    </div>
+    <form id="supervision-form" novalidate>
+      <div class="modal-body">
+        <div class="form-error" role="alert"></div>
+        <div class="form-grid">
+          <div class="field"><label for="vf-fecha">Fecha *</label><input id="vf-fecha" type="date" class="input" name="fecha" value="${esc(s.fecha)}"></div>
+          <div class="field"><label for="vf-supervisor">Supervisor/a</label><input id="vf-supervisor" class="input" name="supervisor" value="${esc(s.supervisor)}" placeholder="Nombre y apellido" autocomplete="off"></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="vf-temas">Temas llevados a supervisión</label><textarea id="vf-temas" class="input" name="temas" rows="4" placeholder="Qué presentaste, qué preguntas o dudas tenías...">${esc(s.temas)}</textarea></div>
+        <div class="field" style="margin-top:12px"><label for="vf-acuerdos">Acuerdos / sugerencias</label><textarea id="vf-acuerdos" class="input" name="acuerdos" rows="4" placeholder="Qué acordaron, qué líneas de trabajo surgieron, qué revisar...">${esc(s.acuerdos)}</textarea></div>
+      </div>
+      <div class="modal-foot">
+        <div class="foot-left"></div>
+        <div class="foot-right">
+          <button type="button" class="btn" data-action="close-modal">Cancelar</button>
+          <button type="submit" class="btn primary">${icon('check')} ${isEdit ? 'Guardar cambios' : 'Guardar supervisión'}</button>
+        </div>
+      </div>
+    </form>
+  </div></div>`;
+}
+
+function openSupervisionForm(patientId, supId) {
+  const p = getPatient(patientId);
+  if (!p) return;
+  const existing = supId ? p.supervisions.find(s => s.id === supId) : null;
+  const lastSup = lastSupervision(p);
+  const base = existing || {
+    fecha: todayISO(),
+    supervisor: state.settings.defaultSupervisor || (lastSup ? lastSup.supervisor : '') || '',
+    temas: '', acuerdos: ''
+  };
+  openModal(supervisionFormHTML(p, base, !!existing));
+  const form = $('#supervision-form');
+  const first = form.querySelector('#vf-temas');
+  setTimeout(() => { if (first) first.focus(); }, 60);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const data = {
+      fecha: str(fd.get('fecha')),
+      supervisor: str(fd.get('supervisor')),
+      temas: str(fd.get('temas')),
+      acuerdos: str(fd.get('acuerdos'))
+    };
+    if (!parseISO(data.fecha)) { showFormError(form, 'Indicá la fecha de la supervisión.'); return; }
+    if (data.fecha > todayISO()) { showFormError(form, 'La fecha de la supervisión no puede ser futura.'); return; }
+    if (!data.temas && !data.acuerdos) { showFormError(form, 'Escribí al menos los temas o los acuerdos de la supervisión.'); return; }
+    const now = new Date().toISOString();
+    if (existing) {
+      const target = p.supervisions.find(s => s.id === existing.id);
+      if (!target) { closeModal(); return; }
+      Object.assign(target, data, { createdAt: target.createdAt || now });
+      p.updatedAt = now;
+      saveState();
+      closeModal();
+      render();
+      toast('Supervisión actualizada');
+    } else {
+      const ns = normalizeSupervision({ ...data, id: uid('sup'), createdAt: now });
+      p.supervisions.push(ns);
+      p.updatedAt = now;
+      saveState();
+      closeModal();
+      render();
+      toast('Supervisión registrada');
+    }
+  });
+}
+
+/* ---------- Vista: Supervisión ---------- */
+function renderSupervisionView(suggestions) {
+  const st = state.settings;
+  const crit = `
+    <div class="criteria-strip">
+      <span class="crit-chip">${icon('clock')} +${st.supervisionDays} días sin supervisar</span>
+      <span class="crit-chip">${icon('calendar')} ${st.sessionsThreshold}+ sesiones desde la última</span>
+      <span class="crit-chip">${icon('alert')} complicaciones en los últimos ${st.complicationDays} días</span>
+      <span class="crit-chip">${icon('flag')} sesiones marcadas para supervisión</span>
+    </div>`;
+
+  const suggHTML = suggestions.length ? `<div class="sugg-list">${suggestions.map(sg => {
+    const p = sg.patient;
+    const sub = [
+      PATIENT_STATES[p.estado],
+      `${sg.totalSessions} ${sg.totalSessions === 1 ? 'sesión' : 'sesiones'}`,
+      sg.lastSupDate ? `última supervisión ${fmtDate(sg.lastSupDate)} (${relDays(sg.lastSupDate)})` : 'sin supervisiones registradas'
+    ].join(' · ');
+    const reasons = sg.reasons.map(r => `<span class="reason ${r.tone}">${icon(r.icon)} ${esc(r.text)}</span>`).join('');
+    const context = sg.context ? `<div class="sugg-context"><b>${esc(sg.context.label)} · Sesión ${sg.context.number} · ${fmtDate(sg.context.date)}</b><p>${esc(sg.context.text)}</p></div>` : '';
+    return `<article class="suggestion ${sg.priority}">
+      <div class="suggestion-main">
+        <div class="avatar ${avatarTone(p.id)}">${esc(initials(p))}</div>
+        <div class="suggestion-body">
+          <div class="sugg-head">
+            <h3>${esc(fullName(p))}</h3>
+            ${p.demo ? `<span class="badge brand">Ejemplo</span>` : ''}
+            <span class="badge ${sg.priority === 'alta' ? 'danger' : 'warn'}">${sg.priority === 'alta' ? 'Prioridad alta' : 'Para revisar'}</span>
+          </div>
+          <div class="sugg-sub">${esc(sub)}</div>
+          <div class="sugg-reasons">${reasons}</div>
+          ${context}
+        </div>
+      </div>
+      <div class="sugg-actions">
+        <button class="btn primary" type="button" data-action="add-supervision" data-id="${esc(p.id)}">${icon('plus')} Registrar supervisión</button>
+        <a class="btn" href="#paciente/${encodeURIComponent(p.id)}">Abrir ficha</a>
+      </div>
+    </article>`;
+  }).join('')}</div>` : `<div class="ok-panel">
+      <div class="ok-ico">${icon('check')}</div>
+      <div><b>No hay pacientes para priorizar ahora</b><span>Cuando pase el tiempo configurado, se acumulen sesiones, aparezca una complicación o marques una sesión, acá vas a ver la propuesta.</span></div>
+    </div>`;
+
+  const allSups = [];
+  state.patients.forEach(p => p.supervisions.forEach(s => allSups.push({ p, s })));
+  allSups.sort((a, b) => (b.s.fecha || '').localeCompare(a.s.fecha || '') || (b.s.createdAt || '').localeCompare(a.s.createdAt || ''));
+  const shown = allSups.slice(0, 12);
+  const supsHTML = shown.length ? `<div class="sup-log">${shown.map(({ p, s }) => `<div class="sup-row">
+      <div class="sup-row-main">
+        <b>${esc(fullName(p))}</b> <span class="sr-meta">· ${fmtDate(s.fecha)} · ${esc(s.supervisor || 'Sin supervisor/a')}</span>
+        ${s.temas ? `<p>${nl2br(s.temas)}</p>` : ''}
+      </div>
+      <a class="link-btn" href="#paciente/${encodeURIComponent(p.id)}">Ver ficha ${icon('arrow-right')}</a>
+    </div>`).join('')}</div>` : `<p class="muted-note">Todavía no registraste supervisiones. Podés hacerlo desde la ficha de cada paciente.</p>`;
+
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Espacio de supervisión</div>
+        <h1 class="title">Supervisión</h1>
+        <p class="subtitle">Una propuesta de a quién priorizar en tu próxima supervisión. Se recalcula cada vez que abrís la app, según los días, las sesiones y las señales que registrás.</p>
+      </div>
+      <a class="btn" href="#ajustes">${icon('settings')} Ajustar criterios</a>
+    </div>
+
+    ${crit}
+    ${suggHTML}
+
+    <div class="section-head">
+      <h2>Últimas supervisiones</h2>
+      <p>${allSups.length ? `${allSups.length} registrada${allSups.length === 1 ? '' : 's'}${allSups.length > shown.length ? ` · mostrando las ${shown.length} más recientes` : ''}` : 'Sin registros todavía'}</p>
+    </div>
+    ${supsHTML}`;
+}
+
+/* ---------- Vista: Ajustes ---------- */
+function renderSettingsView() {
+  const st = state.settings;
+  const b = backupStatus();
+  return `
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Configuración</div>
+        <h1 class="title">Ajustes</h1>
+        <p class="subtitle">Tus datos profesionales, los criterios con los que la app sugiere supervisiones y el respaldo de la información.</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <form id="settings-form" novalidate>
+        <div class="form-error" role="alert"></div>
+
+        <div class="form-card">
+          <h3>Tus datos profesionales</h3>
+          <p class="card-desc">Se usan en el encabezado de las historias clínicas impresas o guardadas en PDF.</p>
+          <div class="form-grid">
+            <div class="field"><label for="set-nombre">Nombre y apellido</label><input id="set-nombre" class="input" name="professionalName" value="${esc(st.professionalName)}" placeholder="Lic. ..." autocomplete="off"></div>
+            <div class="field"><label for="set-matricula">Matrícula</label><input id="set-matricula" class="input" name="license" value="${esc(st.license)}" placeholder="Número de matrícula" autocomplete="off"></div>
+            <div class="field full"><label for="set-supervisor">Supervisor/a habitual <span class="opt">(opcional)</span></label><input id="set-supervisor" class="input" name="defaultSupervisor" value="${esc(st.defaultSupervisor)}" placeholder="Nombre y apellido" autocomplete="off"><div class="hint">Si lo completás, se usa por defecto al registrar una supervisión.</div></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Criterios de sugerencia</h3>
+          <p class="card-desc">La app propone supervisar a un paciente cuando se cumple alguno de estos criterios. También tiene en cuenta el riesgo alto de la ficha, las complicaciones registradas en las sesiones y las sesiones marcadas para supervisión.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="set-dias">Días sin supervisión para sugerir</label>
+              <input id="set-dias" type="number" class="input" name="supervisionDays" min="7" max="365" step="1" value="${st.supervisionDays}">
+              <div class="hint">Si pasaron más días que estos desde la última supervisión, el paciente aparece en la lista.</div>
+            </div>
+            <div class="field">
+              <label for="set-sesiones">Sesiones desde la última supervisión</label>
+              <input id="set-sesiones" type="number" class="input" name="sessionsThreshold" min="1" max="50" step="1" value="${st.sessionsThreshold}">
+              <div class="hint">Si acumuló esta cantidad de sesiones sin supervisión, también se sugiere.</div>
+            </div>
+            <div class="field">
+              <label for="set-comp">Ventana de complicaciones (días)</label>
+              <input id="set-comp" type="number" class="input" name="complicationDays" min="7" max="365" step="1" value="${st.complicationDays}">
+              <div class="hint">Se miran las complicaciones y marcas de los últimos N días.</div>
+            </div>
+            <div class="field">
+              <label for="set-inact">Días sin sesión para avisar</label>
+              <input id="set-inact" type="number" class="input" name="inactivityDays" min="7" max="180" step="1" value="${st.inactivityDays}">
+              <div class="hint">Muestra una alerta en la lista si un paciente activo supera estos días sin sesión.</div>
+            </div>
+          </div>
+          <div class="settings-actions">
+            <button class="btn primary" type="submit">${icon('check')} Guardar cambios</button>
+          </div>
+        </div>
+      </form>
+
+      <div>
+        <div class="form-card">
+          <h3>Respaldo de datos</h3>
+          <p class="card-desc">Todo vive en este navegador. Exportá una copia para guardarla en un lugar seguro o pasarla a otro dispositivo.</p>
+          <div class="stat-row">
+            <span class="mini-pill">${icon('clock')} Último respaldo: <b>${st.lastBackup ? `${fmtDate(st.lastBackup)} (${relDays(st.lastBackup)})` : 'nunca'}</b></span>
+            <span class="mini-pill">${icon('users')} <b>${state.patients.length}</b> ${state.patients.length === 1 ? 'paciente' : 'pacientes'}</span>
+          </div>
+          <div class="backup-actions">
+            <button class="btn primary" type="button" data-action="export-data">${icon('download')} Exportar copia (.json)</button>
+            <button class="btn" type="button" data-action="import-data">${icon('upload')} Importar copia</button>
+          </div>
+          <p class="hint">Importar reemplaza todos los datos actuales por los de la copia. Si tenés dudas, exportá primero.</p>
+        </div>
+
+        <div class="form-card">
+          <h3>Compartir la app</h3>
+          <p class="card-desc">Pasale el enlace a otros psicólogos. Cada uno trabaja en su propio espacio: las anotaciones se guardan solo en su navegador y nadie más las ve.</p>
+          <button class="btn" type="button" data-action="copy-link">${icon('link')} Copiar enlace para compartir</button>
+        </div>
+
+        <div class="privacy-box">
+          <b>Privacidad y cuidado de los datos</b>
+          <p>Esta app funciona sin conexión y guarda la información en el almacenamiento local de este navegador. No hay servidor ni envío de datos.</p>
+          <ul>
+            <li>Usá siempre el mismo navegador y dispositivo: los datos se guardan ahí y no se sincronizan solos entre equipos.</li>
+            <li>Si abrís la app desde el archivo local, no lo muevas ni renombres sin exportar antes una copia.</li>
+            <li>Usá un dispositivo con contraseña y bloqueo automático.</li>
+            <li>Exportá una copia periódicamente y guardala en un lugar seguro.</li>
+            <li>Si compartís el dispositivo, usá un perfil de navegador solo para tu consultorio.</li>
+            <li>Los datos clínicos son sensibles: verificá cómo resguardarlos según la normativa de tu jurisdicción.</li>
+          </ul>
+        </div>
+
+        <div class="danger-zone">
+          <div><b>Borrar todos los datos</b><span>Elimina pacientes, sesiones, supervisiones y ajustes de este dispositivo.</span></div>
+          <button class="btn danger" type="button" data-action="delete-all">${icon('trash')} Borrar todo</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- Ayuda ---------- */
+function openHelp() {
+  openModal(`<div class="modal-wrap"><div class="modal-card">
+    <div class="modal-head">
+      <div><h3>Guía rápida</h3><p>Cómo usar Consulta en el día a día</p></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
+    </div>
+    <div class="modal-body">
+      <ol class="help-steps">
+        <li><b>Cargá cada paciente</b> con los datos de la entrevista inicial, el motivo de consulta y tus primeras impresiones. Después podés editar la ficha cuando quieras.</li>
+        <li><b>Registrá una sesión</b> después de cada encuentro: fecha, temas trabajados, evolución, notas, tareas y si hubo alguna complicación. Se ordena sola en la historia clínica.</li>
+        <li><b>Anotá las supervisiones</b> en la ficha del paciente: fecha, supervisor/a, temas y acuerdos. Eso reinicia el conteo para las sugerencias.</li>
+        <li><b>Mirá la sección Supervisión</b>: la app prioriza pacientes con tiempo sin supervisar, muchas sesiones acumuladas, complicaciones recientes o sesiones marcadas para supervisión.</li>
+        <li><b>Imprimí o guardá en PDF</b> la historia clínica desde la ficha del paciente para llevar material a tu supervisión o archivo.</li>
+        <li><b>Exportá copias de seguridad</b> desde Ajustes. Los datos viven solo en este navegador: si cambiás de dispositivo o borrás los datos del navegador, se pierden.</li>
+      </ol>
+      <div class="privacy-box" style="margin-bottom:6px">
+        <b>Recordatorio</b>
+        <p>La app no envía información a internet ni reemplaza tus registros legales. Para cuidar la confidencialidad, usá un dispositivo protegido y respaldá con regularidad.</p>
+      </div>
+    </div>
+    <div class="modal-foot"><div class="foot-left"></div><div class="foot-right"><button class="btn primary" type="button" data-action="close-modal">Entendido</button></div></div>
+  </div></div>`);
+}
+
+/* ---------- Bienvenida y compartir ---------- */
+function maybeShowWelcome() {
+  if (state.patients.length > 0) return;
+  try {
+    if (localStorage.getItem('consulta_onboarded')) return;
+    localStorage.setItem('consulta_onboarded', '1');
+  } catch (e) { return; }
+  openModal(`<div class="modal-wrap"><div class="modal-card sm">
+    <div class="modal-head">
+      <div><div class="eyebrow" style="margin-bottom:4px">Bienvenido/a</div><h3>Tu consultorio, en orden y en privado</h3></div>
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Cerrar">${icon('x')}</button>
+    </div>
+    <div class="modal-body" style="padding-bottom:18px">
+      <p style="font-size:13.5px;line-height:1.55;color:#3a4946;margin-bottom:15px">Registrá pacientes, sesiones y supervisiones. Los datos quedan guardados <b>solo en este navegador</b>: cada profesional ve únicamente sus propias anotaciones.</p>
+      <div style="display:grid;gap:10px;margin-bottom:18px">
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#3a4946"><span style="flex:0 0 auto;width:29px;height:29px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">${icon('file')}</span><span><b>Historia clínica</b> sesión a sesión, con evolución y notas.</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#3a4946"><span style="flex:0 0 auto;width:29px;height:29px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center">${icon('sparkles')}</span><span><b>Sugerencias de supervisión</b> según el tiempo, las sesiones y las complicaciones que registres.</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#3a4946"><span style="flex:0 0 auto;width:29px;height:29px;border-radius:9px;background:var(--info-soft);color:var(--info);display:grid;place-items:center">${icon('lock')}</span><span><b>Privacidad local:</b> exportá una copia desde Ajustes para guardar o pasar tus datos a otro dispositivo.</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" type="button" data-action="welcome-start">Empezar</button>
+        <button class="btn" type="button" data-action="welcome-demo">Probar con datos de ejemplo</button>
+      </div>
+    </div>
+  </div></div>`);
+}
+
+async function copyAppLink() {
+  const url = /^https?:/.test(location.protocol)
+    ? location.origin + location.pathname.replace(/index\.html$/, '')
+    : 'https://adinross-fruitcake.github.io/consulta/';
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('Enlace copiado al portapapeles');
+  } catch (e) {
+    window.prompt('Copiá el enlace de la app:', url);
+  }
+}
+
+/* ---------- Datos de ejemplo ---------- */
+function demoSession(id, fecha, data) {
+  return normalizeSession({
+    id, fecha,
+    asistencia: 'Asistió', modalidad: 'Presencial',
+    temas: '', evolucion: '', notas: '', tareas: '',
+    complicacion: 'ninguna', paraSupervision: false,
+    createdAt: fecha + 'T12:00:00.000Z', updatedAt: new Date().toISOString(),
+    ...data
+  });
+}
+function buildDemoPatients() {
+  const now = new Date().toISOString();
+  const lucia = normalizePatient({
+    id: 'demo-lucia', demo: true, createdAt: now, updatedAt: now,
+    nombre: 'Lucía', apellido: 'Fernández', dni: '31.456.789', fechaNacimiento: '1992-03-18', genero: 'Femenino',
+    telefono: '11 5555-1234', email: 'lucia.fernandez@ejemplo.com', direccion: 'Av. Ejemplo 1234, CABA',
+    ocupacion: 'Docente', estudios: 'Posgrado en curso', obraSocial: 'Cobertura de ejemplo',
+    emergenciaNombre: 'Marina Fernández', emergenciaTelefono: '11 5555-9876', emergenciaVinculo: 'Hermana',
+    fechaEntrevistaInicial: daysAgoISO(48),
+    motivoConsulta: 'Ansiedad, insomnio y mucha autoexigencia desde que empezó el posgrado. Le cuesta dormirse y descansar los fines de semana.',
+    antecedentes: 'Sin tratamientos psicológicos previos. Consultó a su médica clínica por insomnio; estudios de laboratorio sin hallazgos.',
+    diagnosticoPresuntivo: 'Cuadro ansioso con insomnio inicial, asociado a exigencia académica. A confirmar evolución.',
+    objetivos: 'Reducir la activación ansiosa previa a dormir; flexibilizar la exigencia académica; sostener rutinas de estudio y descanso.',
+    modalidad: 'Presencial', frecuencia: 'Semanal', estado: 'activo', riesgo: 'medio',
+    sessions: [
+      demoSession('demo-s-l1', daysAgoISO(44), {
+        temas: 'Primera entrevista: motivo de consulta, historia de ansiedad e insomnio, expectativas sobre el tratamiento.',
+        evolucion: 'Se presenta con relato organizado. Buen vínculo inicial. La ansiedad aparece ligada al rendimiento académico.',
+        notas: 'Se acuerda frecuencia semanal. Se psicoeduca sobre sueño e hiperactivación.',
+        tareas: 'Registro de sueño y preocupaciones durante tres días.'
+      }),
+      demoSession('demo-s-l2', daysAgoISO(37), {
+        temas: 'Revisión del registro de sueño. Preocupaciones anticipatorias por exposiciones orales.',
+        evolucion: 'Refiere mejoría parcial del sueño. Persiste activación antes de clases.',
+        notas: 'Buena adherencia al registro.',
+        tareas: 'Respiración lenta de 5 minutos antes de dormir.'
+      }),
+      demoSession('demo-s-l3', daysAgoISO(28), {
+        temas: 'Pensamientos de exigencia y autoexigencia académica.',
+        evolucion: 'Comienza a identificar pensamientos de “todo o nada”. Buena respuesta a la psicoeducación.',
+        tareas: 'Anotar una situación de exigencia y una alternativa más flexible.'
+      }),
+      demoSession('demo-s-l4', daysAgoISO(14), {
+        temas: 'Semana de parciales: aumento de ansiedad y dificultad para sostener las tareas.',
+        evolucion: 'Se observa estancamiento en el objetivo de exposición. Refiere cansancio y menor registro.',
+        notas: 'Se revisa el plan de estudio. Se acuerda bajar la exigencia a un objetivo mínimo viable.',
+        tareas: 'Una exposición breve antes de la próxima sesión. Registro de ansiedad (0-10).',
+        complicacion: 'estancamiento', paraSupervision: true
+      }),
+      demoSession('demo-s-l5', daysAgoISO(3), {
+        temas: 'Balance de la semana de parciales. Cansancio y dificultad para sostener cambios.',
+        evolucion: 'Persiste estancamiento en la exposición. Se muestra con más apertura para revisar el plan. Se acuerda priorizar una sola situación.',
+        notas: 'Posible revisión de objetivos y del encuadre de estudio. Llevar a supervisión.',
+        tareas: 'Exposición breve acordada. Registrar qué pasa antes y después.',
+        complicacion: 'estancamiento', paraSupervision: true
+      })
+    ],
+    supervisions: [normalizeSupervision({
+      id: 'demo-sup-l1', fecha: daysAgoISO(41), supervisor: 'Lic. Marta Ríos',
+      temas: 'Inicio de tratamiento. Ansiedad académica e insomnio. Vínculo y encuadre.',
+      acuerdos: 'Sostener registro de sueño. Evaluar evolución en cuatro semanas.',
+      createdAt: now
+    })]
+  });
+
+  const tomas = normalizePatient({
+    id: 'demo-tomas', demo: true, createdAt: now, updatedAt: now,
+    nombre: 'Tomás', apellido: 'Álvarez', dni: '28.765.432', fechaNacimiento: '1985-01-09', genero: 'Masculino',
+    telefono: '11 5555-4321', email: 'tomas.alvarez@ejemplo.com', direccion: 'Calle Ejemplo 567, CABA',
+    ocupacion: 'Empleado administrativo', estudios: 'Terciario completo', obraSocial: 'Cobertura de ejemplo',
+    emergenciaNombre: 'Carolina Álvarez', emergenciaTelefono: '11 5555-8765', emergenciaVinculo: 'Hermana',
+    fechaEntrevistaInicial: daysAgoISO(21),
+    motivoConsulta: 'Dificultades para retomar rutinas y malestar general luego del fallecimiento de su padre.',
+    antecedentes: 'Sin antecedentes psicoterapéuticos. Buena red de apoyo familiar.',
+    diagnosticoPresuntivo: 'Proceso de duelo. Sin indicadores de riesgo.',
+    objetivos: 'Retomar rutinas básicas de cuidado y sueño; encontrar espacios de apoyo y expresión.',
+    modalidad: 'Presencial', frecuencia: 'Semanal', estado: 'activo', riesgo: 'bajo',
+    sessions: [
+      demoSession('demo-s-t1', daysAgoISO(19), {
+        temas: 'Primera entrevista: historia del duelo, rutinas actuales, red de apoyo.',
+        evolucion: 'Se presenta con relato claro. Ánimo bajo esperable. Buen vínculo inicial.',
+        notas: 'Se acuerda frecuencia semanal.',
+        tareas: 'Caminata breve tres veces por semana.'
+      }),
+      demoSession('demo-s-t2', daysAgoISO(12), {
+        temas: 'Rutinas y sueño. Recuerdos significativos del padre.',
+        evolucion: 'Refiere leve mejoría en el sueño. Retoma caminatas.',
+        tareas: 'Escribir un recuerdo significativo para traer la próxima.'
+      }),
+      demoSession('demo-s-t3', daysAgoISO(5), {
+        temas: 'Revisión de la consigna. Red de apoyo y actividades placenteras.',
+        evolucion: 'Se muestra más activo. Sostiene rutinas. Sin indicadores de riesgo.',
+        notas: 'Buen progreso.',
+        tareas: 'Organizar un encuentro con un amigo.'
+      })
+    ],
+    supervisions: [normalizeSupervision({
+      id: 'demo-sup-t1', fecha: daysAgoISO(6), supervisor: 'Lic. Marta Ríos',
+      temas: 'Duelo. Recursos y red de apoyo. Sin indicadores de riesgo.',
+      acuerdos: 'Sostener frecuencia semanal. Revisar evolución en cuatro semanas.',
+      createdAt: now
+    })]
+  });
+
+  return [lucia, tomas];
+}
+
+/* ---------- Acciones ---------- */
+function goPatients() {
+  if (location.hash === '#pacientes') {
+    ui.view = 'patients'; ui.patientId = null;
+    render(); window.scrollTo(0, 0);
+  } else {
+    location.hash = '#pacientes';
+  }
+}
+
+async function deleteSession(patientId, sessionId) {
+  const p = getPatient(patientId);
+  if (!p) return;
+  const s = p.sessions.find(x => x.id === sessionId);
+  if (!s) return;
+  const ok = await askConfirm({
+    title: 'Eliminar sesión',
+    message: `Se eliminará la sesión del ${fmtDate(s.fecha)} de la historia clínica de ${fullName(p)}. Esta acción no se puede deshacer.`,
+    confirmLabel: 'Eliminar sesión'
+  });
+  if (!ok) return;
+  p.sessions = p.sessions.filter(x => x.id !== sessionId);
+  p.updatedAt = new Date().toISOString();
+  saveState();
+  render();
+  toast('Sesión eliminada');
+}
+
+async function deleteSupervision(patientId, supId) {
+  const p = getPatient(patientId);
+  if (!p) return;
+  const s = p.supervisions.find(x => x.id === supId);
+  if (!s) return;
+  const ok = await askConfirm({
+    title: 'Eliminar supervisión',
+    message: `Se eliminará la supervisión del ${fmtDate(s.fecha)} de ${fullName(p)}. Esta acción no se puede deshacer.`,
+    confirmLabel: 'Eliminar supervisión'
+  });
+  if (!ok) return;
+  p.supervisions = p.supervisions.filter(x => x.id !== supId);
+  p.updatedAt = new Date().toISOString();
+  saveState();
+  render();
+  toast('Supervisión eliminada');
+}
+
+async function deletePatient(id) {
+  const p = getPatient(id);
+  if (!p) return;
+  closeModal();
+  const ok = await askConfirm({
+    title: 'Eliminar paciente',
+    message: `Se eliminarán ${fullName(p)} y todas sus sesiones y supervisiones. Esta acción no se puede deshacer.`,
+    confirmLabel: 'Eliminar paciente'
+  });
+  if (!ok) return;
+  state.patients = state.patients.filter(x => x.id !== id);
+  saveState();
+  goPatients();
+  toast('Paciente eliminado');
+}
+
+async function removeDemo() {
+  const demos = state.patients.filter(p => p.demo);
+  if (!demos.length) return;
+  const ok = await askConfirm({
+    title: 'Quitar pacientes de ejemplo',
+    message: `Se eliminarán ${demos.length} ${demos.length === 1 ? 'paciente de ejemplo' : 'pacientes de ejemplo'} y sus registros. Tus pacientes reales no se tocan.`,
+    confirmLabel: 'Quitar ejemplos'
+  });
+  if (!ok) return;
+  state.patients = state.patients.filter(p => !p.demo);
+  saveState();
+  goPatients();
+  toast('Pacientes de ejemplo eliminados');
+}
+
+function loadDemo() {
+  let added = 0;
+  for (const p of buildDemoPatients()) {
+    if (!state.patients.some(x => x.id === p.id)) { state.patients.push(p); added++; }
+  }
+  if (!added) { toast('Los pacientes de ejemplo ya están cargados'); return; }
+  ui.search = ''; ui.filter = 'todos';
+  saveState();
+  goPatients();
+  toast('Pacientes de ejemplo cargados');
+}
+
+function exportBackup() {
+  try {
+    const payload = { app: 'consulta-historia', version: 1, exportedAt: new Date().toISOString(), data: state };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `historia-clinica-${todayISO()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    state.settings.lastBackup = todayISO();
+    saveState();
+    render();
+    toast('Copia de seguridad exportada');
+  } catch (e) {
+    console.error(e);
+    toast('No se pudo exportar la copia de seguridad.', 'error');
+  }
+}
+
+function handleImportFile(event) {
+  const input = event.target;
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      const rawData = parsed && parsed.data ? parsed.data : parsed;
+      if (!rawData || !Array.isArray(rawData.patients)) throw new Error('Formato inválido');
+      const incoming = normalizeState(rawData);
+      const count = incoming.patients.length;
+      const ok = await askConfirm({
+        title: 'Importar copia de seguridad',
+        message: `Se reemplazarán los datos actuales por la copia importada (${count} ${count === 1 ? 'paciente' : 'pacientes'}). Esta acción no se puede deshacer.`,
+        confirmLabel: 'Importar y reemplazar', tone: 'primary', iconName: 'upload'
+      });
+      if (!ok) return;
+      state = incoming;
+      saveState();
+      ui.search = ''; ui.filter = 'todos';
+      goPatients();
+      toast('Copia de seguridad importada');
+    } catch (e) {
+      console.error(e);
+      toast('No se pudo importar: el archivo no tiene el formato esperado.', 'error');
+    }
+  };
+  reader.onerror = () => toast('No se pudo leer el archivo.', 'error');
+  reader.readAsText(file);
+}
+
+async function deleteAll() {
+  const ok = await askConfirm({
+    title: 'Borrar todos los datos',
+    message: 'Se eliminarán todos los pacientes, sesiones, supervisiones y ajustes de este dispositivo. Exportá una copia antes si la necesitás. Esta acción no se puede deshacer.',
+    confirmLabel: 'Borrar todo'
+  });
+  if (!ok) return;
+  state = blankState();
+  ui.search = ''; ui.filter = 'todos';
+  saveState();
+  ui.view = 'patients'; ui.patientId = null;
+  if (location.hash === '#pacientes' || !location.hash) { render(); window.scrollTo(0, 0); }
+  else location.hash = '#pacientes';
+  toast('Todos los datos fueron eliminados');
+}
+
+/* ---------- Submit de ajustes ---------- */
+function bindSettingsForm() {
+  const form = $('#settings-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const data = {
+      professionalName: str(fd.get('professionalName')),
+      license: str(fd.get('license')),
+      defaultSupervisor: str(fd.get('defaultSupervisor')),
+      supervisionDays: Number(fd.get('supervisionDays')),
+      sessionsThreshold: Number(fd.get('sessionsThreshold')),
+      complicationDays: Number(fd.get('complicationDays')),
+      inactivityDays: Number(fd.get('inactivityDays'))
+    };
+    const limits = {
+      supervisionDays: [7, 365, 'Los días sin supervisión deben estar entre 7 y 365.'],
+      sessionsThreshold: [1, 50, 'Las sesiones deben estar entre 1 y 50.'],
+      complicationDays: [7, 365, 'La ventana de complicaciones debe estar entre 7 y 365 días.'],
+      inactivityDays: [7, 180, 'Los días sin sesión deben estar entre 7 y 180.']
+    };
+    for (const key of Object.keys(limits)) {
+      const [min, max, msg] = limits[key];
+      if (!Number.isFinite(data[key]) || data[key] < min || data[key] > max) { showFormError(form, msg); return; }
+    }
+    state.settings = normalizeSettings({ ...state.settings, ...data });
+    saveState();
+    render();
+    toast('Ajustes guardados');
+  });
+}
+
+/* ---------- Render principal ---------- */
+function render() {
+  const suggestions = computeSuggestions();
+  renderSidebar(suggestions);
+  const dateEl = $('#today-label');
+  if (dateEl) dateEl.textContent = todayLong();
+  const viewEl = $('#view');
+  if (ui.view === 'patients') {
+    viewEl.innerHTML = renderPatientsView(suggestions);
+    document.title = 'Pacientes · Consulta';
+  } else if (ui.view === 'patient') {
+    const p = getPatient(ui.patientId);
+    if (!p) {
+      ui.view = 'patients'; ui.patientId = null;
+      viewEl.innerHTML = renderPatientsView(suggestions);
+      document.title = 'Pacientes · Consulta';
+      return;
+    }
+    viewEl.innerHTML = renderPatientView(p, suggestions);
+    document.title = `${fullName(p)} · Consulta`;
+  } else if (ui.view === 'supervision') {
+    viewEl.innerHTML = renderSupervisionView(suggestions);
+    document.title = 'Supervisión · Consulta';
+  } else if (ui.view === 'settings') {
+    viewEl.innerHTML = renderSettingsView();
+    bindSettingsForm();
+    document.title = 'Ajustes · Consulta';
+  } else {
+    ui.view = 'patients';
+    viewEl.innerHTML = renderPatientsView(suggestions);
+    document.title = 'Pacientes · Consulta';
+  }
+}
+
+/* ---------- Ruteo y eventos ---------- */
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  if (raw.startsWith('paciente/')) {
+    let id = '';
+    try { id = decodeURIComponent(raw.slice('paciente/'.length)); } catch (e) { id = ''; }
+    if (getPatient(id)) { ui.view = 'patient'; ui.patientId = id; return; }
+    ui.view = 'patients'; ui.patientId = null; return;
+  }
+  if (raw === 'supervision') { ui.view = 'supervision'; ui.patientId = null; return; }
+  if (raw === 'ajustes') { ui.view = 'settings'; ui.patientId = null; return; }
+  ui.view = 'patients'; ui.patientId = null;
+}
+
+function handleRoute(initial = false) {
+  const prev = ui.view + '|' + ui.patientId;
+  parseHash();
+  if (ui.view !== 'patient') ui.patientId = null;
+  render();
+  if (!initial) {
+    const now = ui.view + '|' + ui.patientId;
+    if (prev !== now) window.scrollTo(0, 0);
+  }
+}
+
+function handleBeforePrint() {
+  if (ui.view === 'patient' && ui.patientId) {
+    const p = getPatient(ui.patientId);
+    if (p) {
+      $('#print-area').innerHTML = buildPrintHTML(p);
+      document.body.classList.add('printing');
+    }
+  }
+}
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === 'close-modal') { closeModal(); return; }
+  if (action === 'new-patient') { openPatientForm(null); return; }
+  if (action === 'edit-patient') { openPatientForm(el.dataset.id); return; }
+  if (action === 'delete-patient') { await deletePatient(el.dataset.id); return; }
+  if (action === 'new-session') { openSessionForm(el.dataset.id); return; }
+  if (action === 'edit-session') { openSessionForm(el.dataset.id, el.dataset.sessionId); return; }
+  if (action === 'delete-session') { await deleteSession(el.dataset.id, el.dataset.sessionId); return; }
+  if (action === 'add-supervision') { openSupervisionForm(el.dataset.id); return; }
+  if (action === 'edit-supervision') { openSupervisionForm(el.dataset.id, el.dataset.supId); return; }
+  if (action === 'delete-supervision') { await deleteSupervision(el.dataset.id, el.dataset.supId); return; }
+  if (action === 'print-patient') { printPatient(el.dataset.id); return; }
+  if (action === 'set-filter') {
+    ui.filter = el.dataset.filter || 'todos';
+    $$('.filter').forEach(b => b.classList.toggle('active', b.dataset.filter === ui.filter));
+    updatePatientList();
+    return;
+  }
+  if (action === 'load-demo') { loadDemo(); return; }
+  if (action === 'remove-demo') { await removeDemo(); return; }
+  if (action === 'export-data') { exportBackup(); return; }
+  if (action === 'import-data') { $('#import-file').click(); return; }
+  if (action === 'delete-all') { await deleteAll(); return; }
+  if (action === 'help') { openHelp(); return; }
+  if (action === 'welcome-start') { closeModal(); return; }
+  if (action === 'welcome-demo') { closeModal(); loadDemo(); return; }
+  if (action === 'copy-link') { await copyAppLink(); return; }
+});
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'patient-search') {
+    ui.search = e.target.value;
+    updatePatientList();
+  }
+});
+
+$('#modal').addEventListener('click', e => {
+  if (e.target.classList.contains('modal-wrap')) closeModal();
+});
+$('#confirm').addEventListener('click', e => {
+  if (e.target.classList.contains('modal-wrap') && confirmState) confirmState.finish(false);
+});
+$('#import-file').addEventListener('change', handleImportFile);
+window.addEventListener('hashchange', () => handleRoute(false));
+window.addEventListener('beforeprint', handleBeforePrint);
+window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
+
+if (!location.hash) {
+  try { history.replaceState(null, '', '#pacientes'); } catch (e) { /* file:// puede bloquear replaceState */ }
+}
+handleRoute(true);
+setTimeout(maybeShowWelcome, 350);
+
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+
+
+
+</script>
+</body>
+</html>
